@@ -441,14 +441,6 @@ was built, so there is no resume branch.
   meta that comes from a table scan and reaches `inputRows`. That needs a `'jsonb'` SqlType, and the
   reviewer said it is not worth one without real reach. If R9 lands, it rewrites the arch-check property
   paragraph again.
-- **F2. `p_meta` type label.** `PROPERTIES.vertex.cols` types `meta` as `'blob'` (physical). In
-  `src/compiler/rel/property.ts` `boundPropertyRelation`, `p_meta` holds `json_extract(node,'$.meta')`,
-  which is TEXT JSON. Nothing reads the label today. A consumer that branches on `type === 'json'`
-  (`write.ts` `inputRows`) would send a raw JSONB blob that `program.ts` rejects. Type the projected
-  stream column `'json'`, or say on `PROPERTIES` that `'blob'` is the physical type only.
-- **F3. Scope of the property-table arch rule.** `scripts/arch-check.ts` matches RelIR literals only.
-  `src/services/catalog/olap/kernel.ts:107` names `edge_properties` in a raw `q` template. Say in the rule
-  comment that q-kernel strings are out of scope (B5 owns them).
 - **F4. `docs/outstanding-work.md` row fixes (docs only).**
   - `R8-res`: the kept Problem sentence says record-framed `project('name').by('name').mergeV()`
     declines with `MapScopeDeferral` `'merge-own-entry'`. The user sees "no lowering covers". Reconcile
@@ -462,9 +454,6 @@ was built, so there is no resume branch.
   one-row `(VALUES (1))` relation. All eight sites use it, the two `leading.ts` units included (`src/rel`
   imports its own factory, so no layer exception). The `lower.ts` drain probe uses `build.ts` `ones()`.
   SQL changes only in alias names; no baseline moved. **Remains:** nothing.
-- **F5. `lower.ts` drain probe hand-rolls `ones`.** `src/compiler/rel/lower.ts` (about line 1378, hint
-  `drp`) builds the same SELECT-1 projection as `ones(rel, fresh)`. Fold it in with R7 below.
-
 **Reuse proposals (next round, before B1; none depends on C0).**
 - **R5. `ELEMENTS` authority beside `PROPERTIES`.** `write.ts` `NODES_COLS` (about line 2794) and
   `EDGE_ROW_COLS` (about 4547) copy `build.ts` `NODE_COLS`/`EDGE_COLS`. About 25 hand-written
@@ -478,7 +467,7 @@ was built, so there is no resume branch.
 - **R6. One `elementWithId(elem, uid, fresh)` (after R5).** `write.ts` `withPreChecks` (about 1404),
   `elementIdGuard` (about 2981) and `endpointRowid` (about 6542) each repeat the number-or-uid filter.
   Build it on `elementRows` with `where`. About 15 lines less; SQL identical apart from ids.
-- **R7. `oneRow` moves to `build.ts` beside `ones`.** `lower.ts` `oneRow` (about 2853) is private; the
+- **R7. LANDED with F5 (`d5e30ad8`); see F5 + R7 above.** Original text: `oneRow` moves to `build.ts` beside `ones`. `lower.ts` `oneRow` (about 2853) is private; the
   same one-row `make.values` is hand-rolled at `lower/scoped.ts:121`, `lower/reduction.ts` (1037, 2091,
   2175) and `write.ts:1411`. Do F5 in the same commit. Leave the `src/rel/passes/leading.ts` copies
   (layer boundary).
@@ -499,18 +488,99 @@ was built, so there is no resume branch.
   they have no standalone value."
   **Answered by the C0 round (2026-11-27):** C0 ran first. Its result raises the go question below.
 
-**Needs-human question from the C0 round (go / no-go for Stage B and Stage C):**
-- "C0 passed its stop rule: interning property keys saves 60.4 MB on LDBC sf0.1 (623.9 → 563.5 MB
-  vacuumed, 9.7%). The price is a multi-stage campaign (B1–B6, then C1–C3) that touches about 140 key
-  sites, adds one intern upsert per write program that names a key, and has unmeasured read latency
+**Needs-human question from the C0 round (go / no-go for Stage B and Stage C), verbatim:**
+- "C0 passed its stop rule: interning property keys saves 60.4 MB on LDBC sf0.1 (623.9 -> 563.5 MB
+  vacuumed, 9.7%). The price is a multi-stage campaign (B1-B6, then C1-C3). It touches about 140 key
+  sites and adds one intern upsert per write program that names a key. Its read latency is unmeasured
   (C3 measures it). A cheaper win exists: the same bulk load leaves 95.2 MB of freelist (15% of the
-  file) that VACUUM or incremental_vacuum may recover with no schema change
-  (`docs/outstanding-work.md` `bulk-load-freelist`). Go with Stage B now, do the freelist item first,
-  or stop the interning campaign at Stage A?"
+  file). VACUUM or incremental_vacuum may recover it with no schema change (docs/outstanding-work.md
+  bulk-load-freelist). Do you want to start Stage B now, do the freelist item first, or stop the
+  interning campaign at Stage A?"
 
 **Gate A (owner review) — PASSED 2026-11-26.** Evidence: the A1–A6 refactors are net −20 production
 lines (A1 +26, A2+A3 −6, A4 −7, A5 −31, A6 −2); A4 is −1,873 SQL bytes over the corpus; `sql-plan`
 unchanged. The separate answer fix `7b71ba45` is +116 lines. Stage A is worth landing alone.
+
+### Next round — from the 2026-11-27 follow-up round
+
+Landed this round: F2+F3 (`f6830e51`), F5+R7 (`d5e30ad8`), F1 (`802a02da`). C0 ran and is recorded
+(docs only, Stage C, C0). Stage B stays parked.
+
+**Parked: Stage B (B1–B6) and Stage C. One root cause: the owner's go decision.** C0 passed its stop
+rule, so nothing technical blocks B1. The cost/benefit question is the owner's (verbatim above). The
+prerequisite is that answer, not a substrate item. If the owner picks "freelist first", the plan item is
+`bulk-load-freelist` (`docs/outstanding-work.md` §2), ordered before B1. Resume point: the C0 record is
+on trunk; branch `wf/c0-key-interning-spike-1-0` holds the same doc commit and has no code.
+
+**Follow-ups from review (major first).**
+- **G1. Take F1's tag completion off the READ path (major, two reviewers).** F1 made `mergedVtypeOf`
+  (`src/compiler/rel/build.ts`, about line 959) emit `inferredVtype(v)` for an untyped branch arm. That
+  helps one write, but every READ through `union`/`coalesce`/`choose` with an untyped arm now pays a
+  per-row term and a `LIMIT -1 OFFSET 0` fence around the arm. Read answers do not change (31 probes
+  byte-identical), and the consumer (`predicate.ts` per-row subject) still does
+  `coalesce(vtype, inferredVtype(v))`, so the inference runs twice. Measured: `g.V().union(id(), label())`
+  21.3 → 37.4 ms at 32k (1.75×); `choose(has('age'), values('age'), id()).dedup().count()` 1.65×;
+  `coalesce(values('age'), id()).dedup().count()` 1.71× at 8k. Linear and under 2×, so not a blocker.
+  Fix: put `mergedVtypeOf` back to NULL ("infer") for an unknown arm. In `write.ts` `resolveValueRows`'
+  `typed` arm, complete a stored `vtype` column that can be partial with
+  `totalTag({kind:'tag', tag: col(vtype)}, v)` (= `COALESCE(vtype, inferred(v))`). A plain stored copy
+  (`property('a2', values('age'))`) stays byte-identical. Revert F1's comment edits in
+  `lower/branch.ts` and `predicate.ts` with it. Witness that must stay fixed:
+  `property('w', coalesce(values('age'), id()))` then `has('w', gt(-1000)).count()` = 6.
+- **G2. Bound property stream: `by(key)`/`by(value)` read the wrong graph (major, wrong answer,
+  pre-existing).** From the modern executor:
+  `g.call("federate").with("graph","crew").with("subgraph",true).with("traversal",
+  __.V().hasLabel("person").outE("develops")).V().properties("location").group().by(key).by(count())`
+  returns `{age:4,name:5,null:2}`; the reference and the crew executor return `{location:11}`. The same
+  wrong data shows in `groupCount().by(key)`, `project('k').by(key)`, `project('v').by(value)`,
+  `group().by(value)`, `dedup().by(key).count()` (3, not 1) and `order().by(value)`. `key()`, `value()`,
+  `by('startTime')` and `where(key().is(…))` are correct. Cause (probable): the by() modulator reads a
+  property traverser through a correlated stored-row read by rowid (`propertyReadOf`) into the CALLING
+  graph's `vertex_properties`, not the relation's own `p_key`/`p_value` columns — the bug class
+  `propertyMetaBag` already avoids. Fix it in the by()-modulator read of a property traverser
+  (`src/compiler/rel/property.ts`/`modulator.ts`), never as a federate special case. Add a
+  `docs/outstanding-work.md` §1 row if it does not land next round.
+- **G3. Regression witnesses for computed-property MATCH (minor, cheap).** F1 also fixed mergeV/mergeE
+  matching against a computed property. Add to `test/compiler/computed-write-vtype.exec.test.ts`:
+  `g.V().property('w', id()).iterate(); g.V().mergeV(__.project('w').by(__.values('w'))).iterate();
+  g.V().count()` = 6 (trunk before F1: 12); and `g.E().property('w', id()); g.V().mergeE(__.project('w')
+  .by(__.constant(7)))` matches edge 7 and creates nothing (before F1: "Out Vertex not specified").
+- **G4. `transportableValues` second tag-completion authority (minor, cheap).** `write.ts` (about line
+  2143) does `coalesce(vt, CASE WHEN typeof(v)='real' THEN 'double' END)`. After F1 a framed value
+  row's `vt` is total, so that fallback is dead SQL on every runtime write row
+  (`g.V().property('w', out().id())`). Fold it onto `totalTag(evidenceOf(…))` so one authority completes a
+  tag. Do it after G1 (G1 changes which `vt` columns can be partial).
+- Skipped as minor/cosmetic: F2's name-keyed per-column override in `boundPropertyRelation` (no
+  observable effect; a prefixed-cols helper with type overrides only if more columns change type).
+- Evidence, not a defect: F1's write scaling probe 1k → 8k is 2.8×–6.4× (linear) for every computed
+  write shape; sql-hygiene clean.
+
+**Reuse proposals (next round).**
+- **R10. One `completedTag(tag, value)` in `tag.ts` (with or right after G1).** Seven sites hand-roll
+  `coalesce(tag, inferredVtype(v))`: `predicate.ts` `perRowSubject` (about l.201), `valueTheta` `tagOf`
+  (l.813), `sameBucket` (l.935); `lower/filter.ts` within-members tag (l.412) and `scalarMembership`
+  (l.449, l.457); `list.ts` sorted-side `cls` (l.1705). Export `completedTag(tag: Expr | null, value)`
+  from `tag.ts`; `totalTag`'s last line calls it. About 10 lines and 5 inline `coalesce` literals go.
+  Keep the lowercase `coalesce` spelling (or diff the SQL) so the sql-hygiene baseline stays byte-stable.
+- **R11. Guard presence probes use `ones()`.** `lower.ts:7058` (mergeV/E map-miss guard), `write.ts`
+  `raiseOnRows` (3415), `raiseOnCreateOverride` (3602), mergeE `raiseOn` (5737) and 6115 hand-roll the
+  `n = 1` projection under `limit 1` as a `raiseWhen: 'rows'` guard. Route them through `ones`; optionally
+  add `presence(rel, fresh)` (= `limit 1` over `ones`) beside `existsOf` in `build.ts`. About 15 lines
+  less; no answer change. Leave `write.ts:5931` `absent` (it feeds a later filter) unless that filter is
+  checked first.
+- **R12. Evaluate-once rows through `build.ts` `once()`.** `predicate.ts` `storedCompareOnce`
+  (l.686–695), `valueTheta` (l.827), `overOperand` second arm (l.899) and `lower/filter.ts`
+  `scalarMembership` (l.460–468) hand-build the one-row VALUES + scalar-project shape that `once()` owns.
+  Three private `cheap` predicates duplicate `build.ts` `spelledFreely`. About 25 lines and 3 predicates
+  go; SQL gets smaller (cheap operands no longer enter the row). Answers do not change; SQL text does.
+  Re-record sql-hygiene only if it moves, and say so in the commit.
+- **R13. `collection.ts` `memberEnvelope` tag cell via `mergedVtypeOf` (after G1).** `memberEnvelope`
+  (l.678–682) repeats `mergedVtypeOf`'s rule. Decide after G1, because G1 changes what `mergedVtypeOf`
+  returns for an unknown arm. Also check (refs/tests) that members never reach `memberEnvelope`
+  envelope-carried; for a perRow ENVELOPE carrier the two differ (NULL vs infer).
+- Still open from the previous round: F4 (docs only), R5, R6 (after R5), R8, R9.
+
+**Needs-human questions from this round:** the C0 go / no-go question above (verbatim).
 
 ## Stage B — property keys go through the same authority, still stored as TEXT
 
