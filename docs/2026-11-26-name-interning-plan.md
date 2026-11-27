@@ -78,7 +78,8 @@ INTEGER PRIMARY KEY seek per row.
 **F5. Size (LDBC sf0.1).** 16 vertex keys over 1.88M rows (14.8 MB of key text), 4 edge keys over 251k
 rows (2.5 MB). The key is stored three times per row (table and two indexes): about 44 MB for vertices,
 7.5 MB for edges, minus about 6 MB for the integers. `property_fts.pk` adds up to about 10 MB after S1.
-**Expected saving: about 45–55 MB, about 7–8% of the post-S1 store (669.9 MB).**
+**Expected saving: about 45–55 MB.** C0 measured 60.4 MB, 9.7% of the vacuumed store (623.9 MB); see
+Stage C, C0.
 
 ## Stage A — element labels resolve in one place
 
@@ -419,10 +420,9 @@ P1–P4 and R1–R4 landed this round (`cc95f59c`, `767bf29c`, `268089db`, `498d
 stop rule can cancel Stage C. After this round, `keyMembership` and `propertyKeyExpr` correctly stay (they
 serve JSON-name keys and write cells), so B1+B2 delete nothing and have no standalone value. No branch
 was built, so there is no resume branch.
-- **C0 (prerequisite, before B1–B6).** Run the C0 spike from Stage C now: on a copy of the LDBC store,
-  rebuild the property tables by hand with a `keys` table, integer `key` columns, the indexes and `pk`.
-  Compare `dbstat` by name. No landing. If the saving is under 30 MB, stop Stage B and Stage C and
-  record the measurement here.
+- **C0 (prerequisite, before B1–B6). DONE 2026-11-27, no code.** The saving is 60.4 MB (9.7%).
+  stop rule passed. The method and the table are in Stage C, C0. Stage B now waits only for the owner's
+  go decision below.
 - **B1+B2 `key-authority-filters` (after C0).** Needs the owner's answer below.
 - **B3 `key-authority-outputs`, B4 `key-authority-writes` (after B1+B2).** `internKeys` lands with C2,
   not as a no-op.
@@ -497,6 +497,16 @@ was built, so there is no resume branch.
   cheap no-landing spike whose stop rule can cancel Stage C. Run C0 before B1-B4? Once keyMembership and
   propertyKeyExpr correctly stay (they serve JSON-name keys and write cells), B1+B2 delete nothing, so
   they have no standalone value."
+  **Answered by the C0 round (2026-11-27):** C0 ran first. Its result raises the go question below.
+
+**Needs-human question from the C0 round (go / no-go for Stage B and Stage C):**
+- "C0 passed its stop rule: interning property keys saves 60.4 MB on LDBC sf0.1 (623.9 → 563.5 MB
+  vacuumed, 9.7%). The price is a multi-stage campaign (B1–B6, then C1–C3) that touches about 140 key
+  sites, adds one intern upsert per write program that names a key, and has unmeasured read latency
+  (C3 measures it). A cheaper win exists: the same bulk load leaves 95.2 MB of freelist (15% of the
+  file) that VACUUM or incremental_vacuum may recover with no schema change
+  (`docs/outstanding-work.md` `bulk-load-freelist`). Go with Stage B now, do the freelist item first,
+  or stop the interning campaign at Stage A?"
 
 **Gate A (owner review) — PASSED 2026-11-26.** Evidence: the A1–A6 refactors are net −20 production
 lines (A1 +26, A2+A3 −6, A4 −7, A5 −31, A6 −2); A4 is −1,873 SQL bytes over the corpus; `sql-plan`
@@ -528,6 +538,56 @@ report if more than 10 sites remain outside the authority. This is S6's "one cen
 1. **C0. Measure first (spike, no landing).** On a copy of the LDBC store, rebuild the tables by hand
    with a `keys` table, integer `key` columns, the indexes and `pk`. Run `dbstat`. **Stop rule:** stop if
    the saving is under 30 MB.
+   **Measured 2026-11-27: 60.4 MB saved, 9.7%. The stop rule passed.** No code landed.
+   - **Store.** The LDBC sf0.1 bulk load (`BatchingLoader`): 327,588 vertices, 1,477,965 edges,
+     1,875,496 vertex properties, 251,303 edge properties, 1,507,945 FTS rows, 19 distinct keys.
+     `graph.db` after the load is 767.3 MB. `base.db` is its vacuumed copy, 623.9 MB (152,325 pages of
+     4 KiB). `spike.db` is a copy of `base.db` after the SQL below, 563.5 MB (137,577 pages).
+     This record replaces the earlier 669.9 MB figure. Compare only vacuumed stores: the unvacuumed file
+     has 95.2 MB of freelist and partly filled pages (`docs/outstanding-work.md` `bulk-load-freelist`).
+   - **Method.** Run the SQL below on a copy of `base.db`. Then run
+     `SELECT name, SUM(pgsize) FROM dbstat GROUP BY name` on both files. Use the `sqlite3` CLI:
+     `bun:sqlite` does not compile in `dbstat`. The table and index shapes match `src/storage.ts`.
+     `vertex_property_cardinality` is empty on this store, so the spike does not rebuild it.
+     ```sql
+     PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
+     CREATE TABLE keys(id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
+     INSERT INTO keys(name) SELECT key FROM vertex_properties UNION SELECT key FROM edge_properties UNION SELECT key FROM vertex_property_cardinality;
+     CREATE TABLE vp2(id INTEGER PRIMARY KEY, node INTEGER NOT NULL REFERENCES nodes(id), key INTEGER NOT NULL, value, vtype TEXT, meta BLOB, exact TEXT);
+     INSERT INTO vp2 SELECT p.id, p.node, k.id, p.value, p.vtype, p.meta, p.exact FROM vertex_properties p JOIN keys k ON k.name=p.key ORDER BY p.id;
+     DROP TABLE vertex_properties; ALTER TABLE vp2 RENAME TO vertex_properties;
+     CREATE INDEX vp_key_value ON vertex_properties(key, value);
+     CREATE INDEX vp_node_key ON vertex_properties(node, key);
+     CREATE TABLE ep2(id INTEGER PRIMARY KEY, edge INTEGER NOT NULL REFERENCES edges(id), key INTEGER NOT NULL, value, vtype TEXT, exact TEXT, UNIQUE(edge, key));
+     INSERT INTO ep2 SELECT p.id, p.edge, k.id, p.value, p.vtype, p.exact FROM edge_properties p JOIN keys k ON k.name=p.key ORDER BY p.id;
+     DROP TABLE edge_properties; ALTER TABLE ep2 RENAME TO edge_properties;
+     CREATE INDEX ep_key_value ON edge_properties(key, value);
+     CREATE TABLE f2(rowid_ INTEGER, owner_elem, pid, owner, pk, text);
+     INSERT INTO f2 SELECT f.rowid, f.owner_elem, f.pid, f.owner, k.id, f.text FROM property_fts f LEFT JOIN keys k ON k.name=f.pk;
+     DROP TABLE property_fts;
+     CREATE VIRTUAL TABLE property_fts USING fts5(owner_elem UNINDEXED, pid UNINDEXED, owner UNINDEXED, pk UNINDEXED, text, tokenize="trigram case_sensitive 0");
+     INSERT INTO property_fts(rowid, owner_elem, pid, owner, pk, text) SELECT rowid_, owner_elem, pid, owner, pk, text FROM f2;
+     DROP TABLE f2;
+     VACUUM;
+     ```
+   - **Result (`dbstat`, MB).** Every other object is unchanged.
+
+     | Object | TEXT key | INTEGER key | Saved |
+     |---|---:|---:|---:|
+     | `property_fts_content` (the `pk` column) | 85.3 | 71.7 | 13.6 |
+     | `vertex_properties` | 86.0 | 72.5 | 13.5 |
+     | `vp_key_value` | 62.5 | 49.2 | 13.3 |
+     | `vp_node_key` | 39.2 | 25.9 | 13.3 |
+     | `edge_properties` | 15.2 | 12.8 | 2.4 |
+     | `ep_key_value` | 12.0 | 9.7 | 2.3 |
+     | `edge_properties` UNIQUE(edge, key) | 5.8 | 3.5 | 2.3 |
+     | `property_fts_data`, `_idx`, `keys` | 155.4 | 155.6 | −0.2 |
+     | **File** | **623.9** | **563.5** | **60.4** |
+
+     The FTS `pk` saving (13.6 MB) is larger than F5's estimate (up to 10 MB). So the total is above
+     F5's 45–55 MB.
+   - **Not measured.** Read latency, write cost and bulk-load time. C3 measures them with the same
+     load and `dbstat` method. C3 builds that method as a `scripts/bench/` instrument.
 2. **C1. Let the passes accept the lookup form before the switch.** `seekable` and
    `readsTable`/`membership` (`semijoin.ts`) treat `isNameLookup` as a constant bounded by the query
    text. `keyLiteral` reads the name through the lookup. Prove it with unit tests on hand-built plans.

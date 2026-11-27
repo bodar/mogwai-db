@@ -53,7 +53,7 @@ An item marked "verify" may have landed already. Check it against the code befor
 ## Contents
 
 1. [Wrong answers](#1-wrong-answers) — 33 items
-2. [Performance](#2-performance) — 58 items
+2. [Performance](#2-performance) — 59 items
 3. [Queries we decline](#3-queries-we-decline) — 92 items
 4. [Shared substrate](#4-shared-substrate) — 19 items
 5. [Product capabilities](#5-product-capabilities) — 7 items
@@ -583,6 +583,19 @@ Queries that answer correctly but grow faster than linear with data or query siz
 - **Problem:** Intersect and difference semi-join a MATERIALIZED operand spool. EXPLAIN shows `USING AUTOMATIC PARTIAL COVERING INDEX`. Every witness is 2.5–5× for 8× on Bun. If DO runs with `automatic_index` off, the join is O(N·M) in production only. A walk's per-state `emit` condition (`perState`) relies on the same index.
 - **Fix:** Check DO's pragma default and cite it in the `listSetOp` doc. Or make `CfLimitedSql` run with `PRAGMA automatic_index=OFF` so CI sees it. If it is off on DO, index the spool explicitly.
 - **Where:** `listSetOp`; `src/cf-limits.ts` (`CfLimitedSql`); `src/compiler/rel/walk.ts` (`perState`)
+
+#### A bulk load leaves 15% of the file free (`bulk-load-freelist`)
+- **Area:** storage
+- **Reach:** plausible (any `io()` read or bulk load)
+- **Problem:** On LDBC sf0.1 the bulk load leaves a 767.3 MB file with 23,236 free pages (95.2 MB, 15% of
+  the file; `PRAGMA freelist_count`). VACUUM makes it 623.9 MB. The other 48 MB is partly filled pages
+  (`vp_key_value` 70.3 → 62.5 MB, `property_fts_content` 101.8 → 85.3 MB). The cause is not measured.
+  Candidates: FTS5 segment merges, staging tables, index page splits. This is larger than the key-interning
+  saving (60.4 MB, `docs/2026-11-26-name-interning-plan.md` C0), and needs no schema change.
+- **Fix:** First measure which candidate frees the pages (`dbstat` and `freelist_count` per load phase).
+  Then decide: VACUUM or `incremental_vacuum` after a bulk load, or a load order that does not free pages.
+  Find out what DO storage does with free pages and if it permits VACUUM.
+- **Where:** `src/bulk.ts` (`BatchingLoader`); `src/formats/`; `src/storage.ts` (FTS DDL)
 
 ### Performance: tests, tooling and docs
 
