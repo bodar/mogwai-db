@@ -430,13 +430,11 @@ was built, so there is no resume branch.
 - **B6 `name-authority-guard` (after B1–B5).** Includes the raw half of A6.
 
 **Follow-ups from review (all minor; no answer changes from this round's commits).**
-- **F1. Range `has()` misses a property written from `id()` (pre-existing wrong answer).** On modern,
-  `g.V().property('i2', id()).iterate()` stores `vtype` NULL. Then `g.V().has('i2',gt(3)).count()`
-  gives 0 (reference 3) and `has('i2',gte(1)).count()` gives 0 (reference 6).
-  `g.V().where(values('i2').is(gt(3))).count()` is correct, and `property('a2', values('age'))` keeps
-  `vtype` `'int'`. The fault is the `vtype` that the `id()`-valued write infers
-  (`src/compiler/rel/write.ts`), not `has()`. Add a row to `docs/outstanding-work.md` and fix it before
-  Stage C, which touches the same write cells.
+- **F1 landed (802a02da).** A computed property value with no static type tag now stores a total
+  `vtype`, so a range `has()` finds it. `scalarVtype` in `src/compiler/rel/write.ts` returns evidence,
+  and `framedTag` writes `inferredVtype(v)` when no static tag exists. `mergedVtypeOf` in `build.ts`
+  does the same for an untyped branch arm. Column tags keep their SQL. The mergeV/mergeE computed-match
+  tag is `merge-computed-untyped-key` in `docs/outstanding-work.md`. **Remains:** nothing.
 - **F2 + F3 landed (f6830e51).** `boundPropertyRelation` (`src/compiler/rel/property.ts`) types the
   projected `p_meta` column `'json'`. The property-table rule comment in `scripts/arch-check.ts` says it
   checks RelIR literals only; B5 owns raw q-kernel strings. **Remains:** the retype does not cover JSONB
