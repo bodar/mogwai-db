@@ -5,7 +5,7 @@
 // front end took the types as a parallel, optional argument beside the values, and every nested
 // re-parse (a `union()` arm, a strategy's criterion, a write's inner traversal) passed the values alone —
 // so `{x: 5 as Long}` written inside a branch was stored, and framed, as the Int its JS value spells.
-// A wrong number class where the user sees it (root CLAUDE.md, "Semantics traps").
+// A wrong number class where the user sees it (root AGENTS.md, "Semantics traps").
 import { describe, expect, test } from 'bun:test';
 import { executeQuery } from '../support/executor.ts';
 import { typedAll } from '../support/decode.ts';

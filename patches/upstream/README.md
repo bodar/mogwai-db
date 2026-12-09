@@ -21,7 +21,7 @@ Object means every later request the isolate serves.
 Raised as **[antlr4ng#109](https://github.com/mike-lischke/antlr4ng/pull/109), still open.** Until it
 ships we carry the same fix locally as `../antlr4ng@3.0.16.patch` — that one is bun's format, applied
 to the shipped `dist/index.cjs`/`dist/index.mjs` rather than to `src/`, and it is load-bearing (see
-`CLAUDE.md` and `docs/outstanding-work.md` 0f). Close-out is: PR merges, bump, drop the bun patch,
+`AGENTS.md` and `docs/outstanding-work.md` 0f). Close-out is: PR merges, bump, drop the bun patch,
 delete this file.
 
 ## `apache/tinkerpop` — JS cucumber harness

@@ -157,7 +157,7 @@ export const GATE_ONLY_FAST_PATHS: Readonly<Record<string, string>> = Object.fre
 
 // ---------- the FastPath contract ----------
 //
-// The prose contract CLAUDE.md states for a fast path, turned into a TYPE. A FastPath recognizes a
+// The prose contract AGENTS.md states for a fast path, turned into a TYPE. A FastPath recognizes a
 // sub-shape and lowers it to SPECIALIZED SQL, with the generic path retained as both the fallback
 // and the semantic authority. That retention is the whole definition: a lowering required for
 // correctness is not a fast path, which is why `equivalentWhen` below is mandatory. It is NOT a Pass

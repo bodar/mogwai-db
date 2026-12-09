@@ -797,7 +797,7 @@ function noLocalSuffix(steps: readonly IRStep[], barrier: Barrier): void {
  *
  * Each refusal is a property of the QUERY TEXT — the sibling traversal's terminal — so it is a clean
  * `UnsupportedTraversal` naming it in the user's terms, never a bare `Error` (an internal failure reaching
- * the user is never correct, `CLAUDE.md` "Correct by design, fail closed").
+ * the user is never correct, `AGENTS.md` "Correct by design, fail closed").
  */
 function mapValueElem(map: Extract<ValueNode, { readonly t: 'map' }>): Elem {
   const notElements = () => UnsupportedTraversal.because(

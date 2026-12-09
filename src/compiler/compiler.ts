@@ -242,7 +242,7 @@ function compileUnguarded(gremlin: string, tree: ParsedQuery, params: ParamEnv, 
     // A DECLINE IS NOW THE ANSWER, not a route change. While two spines existed a `null` here meant
     // "the other one owns this"; with one spine it means the compiler cannot lower this traversal, and
     // saying so plainly is the only honest thing left to do with it. It is an ordinary query failure —
-    // returned to the client on the trailer, not logged as an incident (root CLAUDE.md). An advisory
+    // returned to the client on the trailer, not logged as an incident (root AGENTS.md). An advisory
     // reason the lowering recorded rides along as a hint; it never replaces "no lowering covers".
     if (!compiled) throw declines.uncovered(gremlin);
     return { kind: 'sql', compiled: discard ? applyDiscard(compiled) : compiled };

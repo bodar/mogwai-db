@@ -2,7 +2,7 @@
 //
 // Each test compiles a canonical Gremlin string and asserts the emitted SQL (via
 // `.toContain` of the meaningful fragments — semantic equivalence, NOT byte
-// identity; see CLAUDE.md "SQL snapshots assert semantic equivalence"). Some tests
+// identity; see AGENTS.md "SQL snapshots assert semantic equivalence"). Some tests
 // additionally run the compiled SQL against a seeded in-memory store to pin the
 // result shape. The execution-semantics half of the old compiler.test.ts lives at
 // test/compiler.test.ts (it runs SQL + asserts results, a different kind of test).
@@ -264,7 +264,7 @@ describe('group / properties SQL', () => {
 
   test('properties() joins the property table into a property shape', () => {
     // Asserted as MEANING rather than spelling, because the lowering picks its own aliases
-    // (`rpr3`/`rn`). Per test/CLAUDE.md a snapshot asserts semantic equivalence, not byte-identity.
+    // (`rpr3`/`rn`). Per test/AGENTS.md a snapshot asserts semantic equivalence, not byte-identity.
     // The name used to say "expands props via json_each", which was true before properties were
     // normalized out of a JSONB blob into their own table.
     const p = read('g.V().properties()');
@@ -275,7 +275,7 @@ describe('group / properties SQL', () => {
     // The key filter is an extra JOIN condition. A key written in the traversal text is a parsed
     // LITERAL, i.e. a constant the compiler already holds, so the lowering inlines it as a typed SQL
     // literal and spends none of the DO's 100 parameters on it. A bind serves a user PARAMETER and
-    // nothing else (root CLAUDE.md). The `properties` family's hygiene baseline records the result
+    // nothing else (root AGENTS.md). The `properties` family's hygiene baseline records the result
     // directly: binds=0, bound=0.
     const named = read('g.V().properties("name","age")');
     expect(named.sql).toMatch(/\bkey\b IN \('name', ?'age'\)|\bkey\b IN \(\?,\?\)/);

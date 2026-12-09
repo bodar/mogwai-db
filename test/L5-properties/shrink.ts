@@ -22,7 +22,7 @@
 // these moves and fully deterministic (no randomness anywhere).
 //
 // `times`/`until`/`emit` are never dropped: dropping a `repeat`'s bound turns a terminating query into
-// one that is infinite per the spec (root CLAUDE.md, "repeat() has no artificial depth cap") and the
+// one that is infinite per the spec (root AGENTS.md, "repeat() has no artificial depth cap") and the
 // shrinker would hang in SQLite.
 import { parseGremlin, stepChain } from '../../src/gremlin/frontend.ts';
 import { anyParams } from '../support/any-params.ts';

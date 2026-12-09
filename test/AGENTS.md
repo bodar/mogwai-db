@@ -61,7 +61,7 @@
     passes exactly the scenario L3 names raises the floor by one; extending the generic seam raises
     the ceiling and the floor follows for free. So read a rising L3 count as a *side effect* of the
     right work, never as the target — and don't chase a scenario with a special-case (see the
-    seam directive in `src/compiler/CLAUDE.md`).
+    seam directive in `src/compiler/AGENTS.md`).
   - **Every in-scope failure is LEDGERED** in `expected-outcomes.ts` with a kind — `divergence` (a `docs/limitations.md` §3
     row), `wall` (a declared capability we lack), `decline` (a clean `UnsupportedTraversal`), `defect` (a
     known wrong answer, with its `outstanding-work.md` §1 ID) — and the ledger must EQUAL the failing set
@@ -123,7 +123,7 @@
 - **L8** (no folder — a MODE) — the whole suite re-run under `reverse_unordered_selects`, gated at zero:
   every order an answer relies on is pinned by the SQL. See "L8 — the perturbation rung" below.
 - **L9** (`test/L9-connector/`, `mise run L9` alias `connector`) — the CONNECTOR guards that keep nesting on
-  the scoped-relation connector (root CLAUDE.md decision 6). (1) The L5 host-closure sweep (same engine, seed
+  the scoped-relation connector (root AGENTS.md decision 6). (1) The L5 host-closure sweep (same engine, seed
   42, 200 cases; the ladder and its switch are deleted, so it reads the shipping configuration),
   ratcheted ONE-WAY per host × level in `connector-closure-baseline.json` and per QUERY — any newly declined
   query fails its cell, even when a newly answered one holds the rate level (both named, `closure-ratchet.ts`);

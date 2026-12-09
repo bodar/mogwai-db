@@ -43,7 +43,7 @@ import { containsSelfRef, exprChildren, exprRels, forEachRel, recursiveStep, rel
  * ⚠️ **The right column is why this walk must NOT descend.** `flatten` (§4) decorrelates into
  * exactly these correlated scalars — P2 lists them as legal-but-refused-today — so a law that
  * fires inside one would refuse the shapes Phase 3 is built to produce. Refusing a legal input to
- * keep a check simple is the failure mode the root CLAUDE.md names by hand.
+ * keep a check simple is the failure mode the root AGENTS.md names by hand.
  *
  * ⚠️ **…and the boundary is not "an expression subplan" but "a nested SELECT", which is why this
  * asks `fusedInto` rather than walking node children.** All four barriers are legal in a derived

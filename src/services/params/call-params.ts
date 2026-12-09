@@ -123,7 +123,7 @@ export function parseCallSpec(step: IRStep, params: ParamEnv): CallSpec {
 
 // ---------- resolving the services a chain names, at the DI boundary ----------
 //
-// **THE REGISTRY IS A DEPENDENCY AND MUST NOT REACH A LOWERING.** `compiler/CLAUDE.md` draws the
+// **THE REGISTRY IS A DEPENDENCY AND MUST NOT REACH A LOWERING.** `compiler/AGENTS.md` draws the
 // line: ambient capabilities (registry, fastPaths, federationDepth) are DI, held by scope; a
 // lowering receives settled VALUES. `ChainCtx` obeys it today — every field on it is a settled
 // value (`collapse`, `ordered`, `tracksPath`, `labelCardinality`, `sideEffects`), and

@@ -16,7 +16,7 @@ import { run, seededStore } from '../support/harness.ts';
 /** Traversers are a MULTISET. Two spellings of the same question agree row for row only when
  *  something upstream fixes an emission order; where neither does, comparing sorted is the honest
  *  assertion (a stronger one here would be pinning an order SQLite chose — see the perturbation
- *  instrument in test/CLAUDE.md). */
+ *  instrument in test/AGENTS.md). */
 
 describe('a scalar-bodied map()/local() composes as a scalar producer in a child body', () => {
 

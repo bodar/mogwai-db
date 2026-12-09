@@ -211,7 +211,7 @@ export interface DeclineReason {
  *   - an ADVISORY reason is only a HINT, appended to `no lowering covers …` when the whole compile
  *     declines. It never substitutes for that message, and a compile that answers never reports it.
  *
- * Mutable per-compile STATE threaded explicitly, like the relation-id minter (`src/compiler/CLAUDE.md`).
+ * Mutable per-compile STATE threaded explicitly, like the relation-id minter (`src/compiler/AGENTS.md`).
  */
 export class Declines {
   #terminal: DeclineReason | null = null;

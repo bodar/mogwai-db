@@ -230,7 +230,7 @@ export const landedCols = (kind: Elem): readonly ColMeta[] =>
  * THE LANDED STREAM keeps the sibling's MULTIPLICITY. A landed binding holds each element ONCE — it is
  * the per-element payload lookup every read joins (`landForeignRows`) — but the stream that came back is
  * a MULTISET: `V(9).union(identity(), identity())` on the sibling is two traversers on one vertex, and
- * traversers are never collapsed by anything but `dedup()` (root CLAUDE.md). Reading the stream off the
+ * traversers are never collapsed by anything but `dedup()` (root AGENTS.md). Reading the stream off the
  * deduplicated binding answered one (measured: `….with("traversal", __.V().hasId(9).union(__.identity(),
  * __.identity())).count()` was `[1]`). So when the rows repeat an element, the stream is the emitted id
  * list — one row per traverser, in emission order — joined to the binding for its payload. A stream with

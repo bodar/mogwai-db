@@ -499,7 +499,7 @@ export class Query {
  *  (`x0,x1,…`, a namespace distinct from the outer's `c*`) rather than registering a
  *  shared CTE, so a fold that builds through the kernel renders as ONE nested-derived
  *  expression instead of a chain of `WITH` heads. The kernel's own preference for
- *  `derived` over a named CTE (see `src/sql/CLAUDE.md`) as a whole-query mode — which is
+ *  `derived` over a named CTE (see `src/sql/AGENTS.md`) as a whole-query mode — which is
  *  what makes it a `Query` subclass here rather than a per-site choice at each `derived`
  *  call.
  *

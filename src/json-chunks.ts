@@ -1,6 +1,6 @@
 // THE ONE PACKER — a data-sized set split into values a Durable Object can hold.
 //
-// The bind-count rule (root CLAUDE.md) puts every data-sized set into ONE `json_each(?)` value, which makes
+// The bind-count rule (root AGENTS.md) puts every data-sized set into ONE `json_each(?)` value, which makes
 // that value's SIZE the next wall: a DO caps one string/BLOB value at 2 MB (`do-limits.ts`). So a set past
 // the cap crosses as several values, packed here at MEMBER boundaries, and its reader explodes each under
 // `UNION ALL`. Three readers, one packer, so a set splits the same way wherever it crosses:

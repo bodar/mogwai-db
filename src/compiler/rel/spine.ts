@@ -19,7 +19,7 @@ import { lowerToRel, type Lowering, type RelLowering } from './lower.ts';
 export interface RelRequest {
   /** The services this chain's `call()` steps name, RESOLVED at the DI boundary
    *  (`servicesNamedBy`). Deliberately the resolved map and NOT the `ServiceRegistry`: a registry
-   *  is an ambient capability, and `compiler/CLAUDE.md` keeps those in DI rather than threading
+   *  is an ambient capability, and `compiler/AGENTS.md` keeps those in DI rather than threading
    *  them into a lowering. What crosses is the value the dependency produced. */
   readonly services: ReadonlyMap<string, Service>;
   /** Whether the bulk `SUM(bulk)` movement collapse is enabled — a lowering STRATEGY the algebra can
@@ -112,7 +112,7 @@ export function compileViaRel(
   // materialized child-existence gate and only the first was implemented, so with the switch off a
   // `where()` body should decline "exactly as an unlearned step would". That is fine only while the
   // generic path can answer whatever the correlated child can — and the moment it could not, turning
-  // a FAST PATH off removed a SUPPORT capability. `src/compiler/CLAUDE.md` forbids exactly that: a
+  // a FAST PATH off removed a SUPPORT capability. `src/compiler/AGENTS.md` forbids exactly that: a
   // specialized lowering qualifies ONLY if disabling it compiles the same traversal generically, and
   // recognition failure falls through rather than throwing.
   //

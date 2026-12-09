@@ -1,6 +1,6 @@
 // L9 — HOST TOTALITY: every child-taking position is a CONNECTORS row or a written-down deferral.
 //
-// Root CLAUDE.md locked decision 6: nesting composes through ONE mechanism, the scoped-relation connector. The
+// Root AGENTS.md locked decision 6: nesting composes through ONE mechanism, the scoped-relation connector. The
 // way that rule erodes is not a big decision but a small one — a new host gets a route of its own because it
 // was quicker. This test makes that impossible to do quietly: it DERIVES every child-taking position the
 // front end can produce, from three independent sources, and requires each to be either a connector host
@@ -84,7 +84,7 @@ describe('L9 — host totality', () => {
     expect(
       unowned,
       'a child-taking position is neither a CONNECTORS row (src/compiler/rel/lower/scoped.ts) nor in test/L9-connector/deferred-hosts.ts. '
-      + 'Make it a connector row (root CLAUDE.md decision 6), or defer it there with its reason and blocker — never a route of its own.',
+      + 'Make it a connector row (root AGENTS.md decision 6), or defer it there with its reason and blocker — never a route of its own.',
     ).toEqual([]);
   });
 

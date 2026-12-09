@@ -4,7 +4,7 @@
  *
  * Bare `bun test` is NEVER what we want in this repo — it skips `tsc --noEmit` and the submodule
  * provisioning that the `test` mise task depends on (so a type error or a missing client ships green),
- * and it runs the suite as ONE serial process instead of the cored fan-out. CLAUDE.md says as much, but
+ * and it runs the suite as ONE serial process instead of the cored fan-out. AGENTS.md says as much, but
  * saying it does not stop it happening, so this hook makes it structural.
  *
  * It mirrors the global RTK rewrite hook's mechanism: a PreToolUse Bash hook that returns

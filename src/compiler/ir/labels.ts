@@ -196,7 +196,7 @@ export function preBarrierSelectRead(
 
 /** Does this step, or anything nested at any depth inside it, BARRIER the stream? Conservative on
  *  purpose: a barrier confined to a `where()` body does not consume the outer traverser's labels (the
- *  consumer-boundary asymmetry `steps/CLAUDE.md` documents), but distinguishing the hosts that pass a
+ *  consumer-boundary asymmetry `steps/AGENTS.md` documents), but distinguishing the hosts that pass a
  *  body's traverser outward from the ones that re-project the parent is a second question, and getting
  *  it wrong here licenses a deletion. Over-answering costs a retraction; under-answering costs an
  *  answer. */

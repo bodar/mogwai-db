@@ -23,7 +23,7 @@ export interface ExampleDataset {
 }
 
 /** The vendored TinkerPop GraphSON v3 corpus, cited at the pinned gitlink so the claim is checkable by CI
- *  (repo-relative, like every other `vendor/...` citation — see CLAUDE.md "Environment notes"). */
+ *  (repo-relative, like every other `vendor/...` citation — see AGENTS.md "Environment notes"). */
 export const EXAMPLE_GRAPHSON_DIR =
   'vendor/tinkerpop/gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/structure/io/graphson';
 

@@ -8,7 +8,7 @@ import { UnsupportedTraversal } from '../unsupported.ts';
 // ---------- the compiler's step node ----------
 //
 // `Step` (gremlin/frontend.ts) is the FRONT-END's node: a flat `{name, args, ctx}` the parser
-// produces, and — per locked decision #5 in the root CLAUDE.md — the only thing the compiler is
+// produces, and — per locked decision #5 in the root AGENTS.md — the only thing the compiler is
 // allowed to depend on. `IRStep` is the COMPILER's node: the same step after the canonicalize
 // passes have absorbed its modulators and folded its multi-step shapes into named fields.
 //
@@ -320,7 +320,7 @@ export type ElementKind = 'vertex' | 'edge';
  * Everything outside the vocabulary below — a branch, a re-entry, a `select`, a child host — answers
  * `undefined`, and the caller leaves such a chain to the lowering.
  *
- * It is not a shape ANNOTATION and must not grow into one: `src/compiler/CLAUDE.md` (the bright line)
+ * It is not a shape ANNOTATION and must not grow into one: `src/compiler/AGENTS.md` (the bright line)
  * draws the line that a Pass may CONSULT shape and never CONSTRUCT it, and the reason this stays a local
  * question is that its one caller needs a single fact (vertex or edge) about a single position, where a
  * shape vocabulary carries member encodings, key/value sides and framings it has no business inventing.
@@ -375,7 +375,7 @@ export type PathPositionKind = ElementKind | 'value';
  * holds no element and needs no element host — it adds `value` and is framed unconditionally.
  *
  * Like `elementKindAt`, this stays a local element-kind question and must not grow into a shape
- * annotation (`src/compiler/CLAUDE.md`, the bright line): it answers vertex/edge/value/cannot-say and
+ * annotation (`src/compiler/AGENTS.md`, the bright line): it answers vertex/edge/value/cannot-say and
  * nothing about member encodings or framings.
  *
  * The walk sees only `steps[0..at)`, so its set is the PATH's only when `steps` begins where the path

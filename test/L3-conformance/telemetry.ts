@@ -396,7 +396,7 @@ export function readState(file: string): L3State {
 
 /** A run's scenario rows AS a floor. One function because the recorded floor and the live run are the
  *  same value computed from the same rows, and deriving it twice is how the two would drift. `passed`
- *  stays a scenario LIST, repeated names included — see test/CLAUDE.md. */
+ *  stays a scenario LIST, repeated names included — see test/AGENTS.md. */
 export function stateOf(rows: ScenarioRow[]): L3State {
   const passed = rows.filter((r) => r.passed).map((r) => r.name).sort();
   const failed = rows.filter((r) => !r.passed).map((r) => r.name).sort();

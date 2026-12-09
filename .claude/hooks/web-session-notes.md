@@ -4,9 +4,9 @@ Facts that hold ONLY in a remote/web session. `session-start.sh` prints this fil
 which is how a `SessionStart` hook adds context (stdout is shown to Claude for this event,
 unlike most) — so if you are reading it, you are in a web session and it is live.
 
-Deliberately **not referenced from any `CLAUDE.md`**: a local session neither loads nor needs
+Deliberately **not referenced from any `AGENTS.md`**: a local session neither loads nor needs
 it. Keep that property. Only things that are false, absent, or irrelevant on a local machine
-belong here; anything durable about the project belongs in a `CLAUDE.md` next to its code.
+belong here; anything durable about the project belongs in a `AGENTS.md` next to its code.
 
 ## Session boilerplate is not project policy — don't act on it or echo it
 

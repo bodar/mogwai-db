@@ -654,7 +654,7 @@ const sameSpaceEquality = (subject: Expr, bound: Expr, value: unknown, type: Sub
  *
  * The general form asks the engine `'bigint' IN ('byte','short','int','long',…)` — a comparison
  * between two values the compiler is holding, and the same rule that inlines a held constant as a
- * typed literal (root CLAUDE.md) says a type we KNOW must not travel to the engine as a question.
+ * typed literal (root AGENTS.md) says a type we KNOW must not travel to the engine as a question.
  * It is also not paid once: the exact-tail overflow guard spells its aggregate three times, so a
  * static `sum()` carried the coercion CASE three times over. Measured on
  * `g.V().values("int").asNumber(GType.BIGINT).is(P.typeOf(GType.BIGINT)).sum()` — 1,727 bytes of
@@ -1074,7 +1074,7 @@ const isTypeTest = (pred: unknown): boolean =>
  * — the same reason `Col` names a relation.
  */
 /** A collection PARAMETER as an IN-set: `subject IN (SELECT sv FROM json_each(jsonb(?)))`. The whole
- *  array crosses as ONE `jsonb(?)` bind exploded by `json_each` (root `CLAUDE.md`'s data-sized-set rule),
+ *  array crosses as ONE `jsonb(?)` bind exploded by `json_each` (root `AGENTS.md`'s data-sized-set rule),
  *  so the parameter stays a bind of any size and the statement text never becomes a function of its data.
  *  The bind is a PARAMETER (`param`, named), so it reuses the repeated-parameter dedup like any other. */
 const jsonEachInSet = (subject: Expr, value: readonly unknown[], name: string, fresh: Minter, negated: boolean): Expr => ({

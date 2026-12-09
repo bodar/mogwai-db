@@ -2,7 +2,7 @@
 //
 // Each test compiles a canonical Gremlin string and asserts the emitted SQL (via
 // `.toContain` of the meaningful fragments — semantic equivalence, NOT byte
-// identity; see CLAUDE.md "SQL snapshots assert semantic equivalence"). Some tests
+// identity; see AGENTS.md "SQL snapshots assert semantic equivalence"). Some tests
 // additionally run the compiled SQL against a seeded in-memory store to pin the
 // result shape. The execution-semantics half of the old compiler.test.ts lives at
 // test/compiler.test.ts (it runs SQL + asserts results, a different kind of test).

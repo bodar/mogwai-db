@@ -32,7 +32,7 @@ import { MODERN_SEED } from '../fixtures/seed-modern.ts';
 
 /** What the engine did with one traversal.
  *
- *  `deferred` vs `crashed` is the fail-closed contract made observable. Root CLAUDE.md: an
+ *  `deferred` vs `crashed` is the fail-closed contract made observable. Root AGENTS.md: an
  *  unsupported shape must "throw a clear deferral, never mis-execute". A raw `TypeError` or a
  *  SQLite syntax error is NOT a clear deferral — it is the compiler falling over, and three of them
  *  exist today. Splitting the two lets the gate hold "crashes must not increase" without pretending

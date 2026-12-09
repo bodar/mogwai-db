@@ -151,7 +151,7 @@ run = "bun scripts/binds-check.ts"
 sources = ["src/**/*", "test/**/*", "scripts/**/*", "parser/**/*", "tsconfig.json", "bunfig.toml", "package.json", "bun.lock", "!test/**/l3-telemetry.*", "!test/**/.wrangler/**"]
 
 # The ladder-size ratchet (scripts/ladder-check.ts): the `return null` decline sites in src/compiler/rel/ may
-# not grow — the TOTAL. Root CLAUDE.md decision 6:
+# not grow — the TOTAL. Root AGENTS.md decision 6:
 # nesting composes through the scoped-relation connector, so a new decline site is a new route by another name.
 # A RISE fails; a FALL passes and asks for `ladder-record` (tightening). Source text only — no graph, no
 # traversal, well under a second — so it lives in `gates`. Re-record with the reason in the commit message.
@@ -363,7 +363,7 @@ depends = ["install", "check", "submodule"]
 run = "L5_HOST_RECORD=1 bun test test/L5-properties/host-closure.test.ts"
 
 # L9 — the CONNECTOR guards (test/L9-connector/), keeping nesting on the scoped-relation connector (root
-# CLAUDE.md decision 6): the host-closure sweep, ratcheted per host × level and per query, plus host totality
+# AGENTS.md decision 6): the host-closure sweep, ratcheted per host × level and per query, plus host totality
 # (every child-taking position is a CONNECTORS row or a written-down deferral). A `test/L9-…` dir, so CI gives it its own
 # `test (L9)` and `L8 (L9)` runners with no ci.yml edit, and `test`/`L8` already run it inside `ci`.
 [tasks.L9]
@@ -538,7 +538,7 @@ run = "bun scripts/sql-hygiene.ts --record"
 
 # L8 — THE PERTURBATION RUNG: the whole suite again under `PRAGMA reverse_unordered_selects`, so every
 # order an answer relies on must be pinned by the SQL we emit rather than by SQLite's scan choice
-# (test/CLAUDE.md). A GATE at zero, with no ignore list. It is a different RUN of the same suite rather
+# (test/AGENTS.md). A GATE at zero, with no ignore list. It is a different RUN of the same suite rather
 # than a `test/L8-…/` dir, so it is wired explicitly: the same per-bracket fan-out as `test`
 # (scripts/test-all.ts, logs as .logs/L8-<bracket>.log), and in CI an `L8` matrix over the same brackets.
 # An ENV switch rather than a parameter, deliberately: the suite under test must not be able to see that

@@ -2,7 +2,7 @@
   // The generated ANTLR parser is its own module, so it carries its own config.
   //
   // This exists because `parser/` is GENERATED (`mise run generate`, from the submodule's
-  // Gremlin.g4 via antlr-ng) and must never be hand-edited — see the root CLAUDE.md's locked
+  // Gremlin.g4 via antlr-ng) and must never be hand-edited — see the root AGENTS.md's locked
   // decision 2. The root config turns on unused-code and import-style checks that antlr-ng's output
   // does not satisfy (16 errors: unused `Token`/`int` imports, unused `previousContext`/`localContext`
   // locals, a value-position type import). Those are defects in nothing: they are artifacts of a

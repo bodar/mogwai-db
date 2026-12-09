@@ -364,7 +364,7 @@ export const EXPECTED_OUTCOMES: { readonly [K in ReasonKey]: readonly string[] }
 export type ReasonKey = keyof typeof REASONS;
 
 /** The ledger as a MULTISET of scenario names — a name failing twice (two scenarios share a generated
- *  name, test/CLAUDE.md) is listed twice. */
+ *  name, test/AGENTS.md) is listed twice. */
 export function ledgeredCounts(ledger: { readonly [K in ReasonKey]?: readonly string[] } = EXPECTED_OUTCOMES): Map<string, number> {
   const counts = new Map<string, number>();
   for (const names of Object.values(ledger)) for (const n of names ?? []) counts.set(n, (counts.get(n) ?? 0) + 1);

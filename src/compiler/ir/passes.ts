@@ -37,7 +37,7 @@ import { UnsupportedTraversal } from '../unsupported.ts';
  * to an object-literal property is anonymous to STATIC analysis, and
  * `textDocument/prepareCallHierarchy` returns nothing for it — measured on this file. A named
  * declaration is what lets a call-hierarchy walk confirm a Pass never reaches ChainFacts or the
- * fast-path layer (the `Never` column of the role table in ../CLAUDE.md). A one-line delegation
+ * fast-path layer (the `Never` column of the role table in ../AGENTS.md). A one-line delegation
  * needs no name of its own: the call to the real helper is what a walk follows anyway.
  *
  * `applies` stays optional and keeps its meaning: absent → always runs.

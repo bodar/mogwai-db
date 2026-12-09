@@ -4,7 +4,7 @@
 // Every traversal it emits is shape-legal by construction — the next step is drawn only from the
 // transitions of the CURRENT shape, so `count().out()` can never be generated and the run's budget
 // goes on real compositions instead of syntax noise. Child bodies recurse through the same walk from
-// the body's own input shape, which is what makes nesting depth (the "ceiling" test/CLAUDE.md asks
+// the body's own input shape, which is what makes nesting depth (the "ceiling" test/AGENTS.md asks
 // for) a parameter rather than a hand-written list of cases.
 //
 // Shrinking is why this is fast-check and not a hand-rolled loop: a divergence found at depth 4

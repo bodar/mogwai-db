@@ -135,7 +135,7 @@ export function repeatWalk(
    * THE `until` TEST IS SPELLED ONCE, as a column of the walk (`EXIT`): each row the walk produces asks it
    * once, as it is produced, and everything downstream READS the answer — the term's stop test, the exit arm,
    * and the not-exiting rows an `emit` arm takes. Spelled at each use, a hub-reading `until` was evaluated
-   * three times per walk row (term, exit arm, emit arm), the compute-once rule in the root `CLAUDE.md`.
+   * three times per walk row (term, exit arm, emit arm), the compute-once rule in the root `AGENTS.md`.
    * Raw, not two-valued: a NULL (unproductive) test is not an exit, which `notProduced` and a `WHERE` both read
    * correctly. No `until`, no column.
    *
@@ -398,7 +398,7 @@ export function repeatWalk(
    *
    * Replacing a provably empty relation with an empty one, rather than evaluating it, is Calcite's
    * `PruneEmptyRules` (`vendor/calcite/core/src/main/java/org/apache/calcite/rel/rules/PruneEmptyRules.java`).
-   * It is NOT the depth cap the root `CLAUDE.md` forbids: a cap truncates a PRODUCTIVE traversal and
+   * It is NOT the depth cap the root `AGENTS.md` forbids: a cap truncates a PRODUCTIVE traversal and
    * changes its answer, while this changes no answer at all — only whether a query that provably
    * returns nothing spins to prove it. On a cyclic body that difference is observable as termination,
    * and terminating is the better half of it in a Durable Object with a per-request limit.

@@ -62,7 +62,7 @@ export const LAWS: readonly Law[] = [
     },
     {
       name: `both(${l}) = union(out,in)`, on: 'vertex',
-      why: 'both() is the multiset SUM of the two directions, not their set union — a self-loop must appear twice (CLAUDE.md). Comparing against an explicit union is what pins the multiset half.',
+      why: 'both() is the multiset SUM of the two directions, not their set union — a self-loop must appear twice (AGENTS.md). Comparing against an explicit union is what pins the multiset half.',
       lhs: (p) => `${p}.both('${l}')`, rhs: (p) => `${p}.union(__.out('${l}'),__.in('${l}'))`,
     },
     {

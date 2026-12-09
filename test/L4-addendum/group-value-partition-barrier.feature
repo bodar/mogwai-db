@@ -49,6 +49,6 @@ Feature: mogwai addendum — a group VALUE body's barrier observes the whole par
   # A BARE `dedup().fold()` group value is deduped across the partition too (DISTINCT with no
   # hoisted sort key keeps the first occurrence), but it is deliberately NOT pinned here: which
   # occurrence is first depends on the scan order of the underlying bothE() rows, so the assertion
-  # fails under `mise run test:perturbed` — and test/CLAUDE.md is explicit that an ordered
+  # fails under `mise run test:perturbed` — and test/AGENTS.md is explicit that an ordered
   # assertion is only worth writing if it survives that. The deduped CONTENT is already pinned by
   # the vendored Dedup.feature:145 scenario, which sorts. See docs/outstanding-work.md item 20.

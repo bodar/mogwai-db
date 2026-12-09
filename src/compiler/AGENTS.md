@@ -1,7 +1,7 @@
 # src/compiler — architecture
 
 _Scope: `src/compiler/**`. The algebra it lowers to is `src/rel/` (`docs/archive/2026-08-01-relir-build-plan.md`);
-the SQL kernel is `src/sql/CLAUDE.md`. Root `CLAUDE.md` holds cross-cutting rules._
+the SQL kernel is `src/sql/AGENTS.md`. Root `AGENTS.md` holds cross-cutting rules._
 
 `compile()` = `parse → runPasses → analyze → lower to RelIR → emit`. **There is ONE lowering.** The
 second spine — `steps/`, `engine/`, the routing switch, `MOGWAI_RELIR` — is deleted; a traversal the
@@ -19,7 +19,7 @@ archived doc); the names below are the whole vocabulary.
 | `ChainFacts` (`ir/analyze.ts`) | annotates the chain | rewrites | `TraverserRequirement` aggregation |
 | `FastPath` (`options/fast-paths.ts`) | a switch the lowering reads (collapse, property seek) | is the semantic authority | `ProviderOptimizationStrategy` |
 
-Naming anything new in here follows the layered vocabulary in the root `CLAUDE.md` (**Naming**) —
+Naming anything new in here follows the layered vocabulary in the root `AGENTS.md` (**Naming**) —
 these three names are that rule applied: the roles are compiler concepts, so they take compiler words,
 while what they operate on keeps TinkerPop's.
 

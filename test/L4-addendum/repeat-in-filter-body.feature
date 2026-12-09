@@ -4,7 +4,7 @@ Feature: mogwai addendum — a repeat() inside a filter body
   # no shared WITH, so it cannot host the recursive CTE a repeat() body needs — and its kernel
   # guard THREW rather than declining, while the materialized generic gate compiled the same body
   # fine. A fast path that throws where the generic path answers is a CAPABILITY switch, not an
-  # optimization, which is the FastPath law (src/compiler/CLAUDE.md).
+  # optimization, which is the FastPath law (src/compiler/AGENTS.md).
   #
   # Found by L5's fast-path differential once its seed began rotating per commit: nobody writes
   # `where(__.out().repeat(__.identity()).times(1))` by hand, and "compile the corpus with the flag

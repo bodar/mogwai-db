@@ -294,7 +294,7 @@ const VALUE_TX: Readonly<Record<string, (v: Expr, args: readonly unknown[], step
     if (!args.length) return v;
     // A concat argument is a PARSED LITERAL from the Gremlin string, so it INLINES as a typed SQL
     // literal — it is a constant the compiler holds, never a user parameter, so it must not spend a bind
-    // (the root `CLAUDE.md` bind rule). Left as a `'bound'` `lit()` it did, and a `select(Pop.all)` that
+    // (the root `AGENTS.md` bind rule). Left as a `'bound'` `lit()` it did, and a `select(Pop.all)` that
     // re-projects the concatenation then paid for each copy — 6 binds for two literals.
     const operands = args.map((a) => (typeof a === 'string' ? compilerText(a) : typeof a === 'number' ? compilerReal(a) : null));
     if (operands.some((o) => !o)) return null;

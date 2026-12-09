@@ -1564,7 +1564,7 @@ describe('the RelIR spine', () => {
   test('a large literal inject inlines as 0-bind literals and stays on RelIR', () => {
     // There is no >100-value conversion. A literal inject spends NO binds — each member inlines as a
     // typed SQL literal (`constLit`) — so even 101 members is 0 binds and trivially DO-legal on RelIR.
-    // The 100-bind cap is a PARAMETER budget and a held literal is not a parameter (root CLAUDE.md).
+    // The 100-bind cap is a PARAMETER budget and a held literal is not a parameter (root AGENTS.md).
     const gremlin = `g.inject(${Array.from({ length: 101 }, (_, i) => i).join(',')})`;
     const plan = read(gremlin);
     expect(plan.kind).toBe('read');
@@ -1822,7 +1822,7 @@ describe('the RelIR spine', () => {
     //
     // That holds only while turning the switch off still leaves the traversal covered.
     // The moment it did not, turning a FAST PATH off removed SUPPORT — which
-    // `src/compiler/CLAUDE.md` forbids outright: a specialized lowering qualifies ONLY if disabling it
+    // `src/compiler/AGENTS.md` forbids outright: a specialized lowering qualifies ONLY if disabling it
     // compiles the same traversal generically, and recognition failure falls through rather than
     // throwing. L5 produced the witness on a seed CI happened to draw:
     // `g.E().where(__.outV().group().by('name'))` answered 6 rows with the switch ON (correct —

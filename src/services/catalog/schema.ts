@@ -16,7 +16,7 @@ import type { Rel, Table } from '../../rel/rel.ts';
 //
 // ## Why a STREAM of one map per element, not a single document
 //
-// Decided by the prior art, not preference (root CLAUDE.md's "read the reference" rule). TinkerPop's
+// Decided by the prior art, not preference (root AGENTS.md's "read the reference" rule). TinkerPop's
 // own `Service` contract is stream-native — every `execute` returns a `CloseableIterator<R>` and its
 // ONLY shipped meta-service, `--list`/`DirectoryService`, emits one record per service
 // (`vendor/tinkerpop/gremlin-core/src/main/java/org/apache/tinkerpop/gremlin/structure/service/{Service,ServiceRegistry}.java`).
@@ -44,7 +44,7 @@ import type { Rel, Table } from '../../rel/rel.ts';
 //
 // `labels`/`vertex_labels`/`vertex_properties`/`edges`/`edge_properties` (`src/storage.ts`). One DO is
 // one graph, so this is per-graph and cheap; a write-counter cache is a later optimisation. Every value
-// is a stored string/int the compiler holds — nothing binds (root CLAUDE.md's bind rule), so the whole
+// is a stored string/int the compiler holds — nothing binds (root AGENTS.md's bind rule), so the whole
 // stream spends zero of the DO's 100 parameters.
 
 /** A `{t,v}` node whose type is a compile-time TEXT tag — a schema field is a known string/int, so its

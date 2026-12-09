@@ -2,7 +2,7 @@
 //
 // Each test compiles a canonical Gremlin string and asserts the emitted SQL (via
 // `.toContain` of the meaningful fragments — semantic equivalence, NOT byte
-// identity; see CLAUDE.md "SQL snapshots assert semantic equivalence"). Some tests
+// identity; see AGENTS.md "SQL snapshots assert semantic equivalence"). Some tests
 // additionally run the compiled SQL against a seeded in-memory store to pin the
 // result shape. The execution-semantics half of the old compiler.test.ts lives at
 // test/compiler.test.ts (it runs SQL + asserts results, a different kind of test).
@@ -157,7 +157,7 @@ describe('filter / predicate SQL (is/where/not/TextP/has)', () => {
 
   // `values().is()` and `count().is()`: the spelling is pinned where it is the point of the test;
   // everything else is asserted as the SEMANTIC fact, which is what a snapshot is allowed to hold
-  // (test/CLAUDE.md).
+  // (test/AGENTS.md).
   {
     test(`is(P) folds a predicate onto the projected scalar`, () => {
       const gt = read('g.V().values("age").is(P.gt(30))');

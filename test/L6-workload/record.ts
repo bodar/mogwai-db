@@ -1,6 +1,6 @@
 // Re-record the L6 workload baseline. `mise run workload-record`.
 //
-// A command, never the test rewriting itself (the census's rule, test/CLAUDE.md): the baseline holds
+// A command, never the test rewriting itself (the census's rule, test/AGENTS.md): the baseline holds
 // WRONG answers as well as passes, and an auto-record would launder a new wrong answer into the floor.
 // So this prints the full report and the delta first, carries every human-written reason forward, and
 // writes a NEW wrong answer or divergence with an UNTRIAGED reason — which the test refuses until a

@@ -26,8 +26,8 @@ This ordering principle governs prioritization; preserve it and use it to rank.
 
 - **L3 is the floor** — documented scenarios that pass. Not the goal.
 - **The ceiling** is generic lowering that composes the full nested Gremlin grammar at any valid
-  depth/combination (see `src/compiler/CLAUDE.md`). For nesting, the generic seam is the
-  scoped-relation connector (root `CLAUDE.md` locked decision 6): measure the ceiling with
+  depth/combination (see `src/compiler/AGENTS.md`). For nesting, the generic seam is the
+  scoped-relation connector (root `AGENTS.md` locked decision 6): measure the ceiling with
   `mise run coverage` (execute % by child depth) and the connector-only host-closure, and rank a
   decline cluster by whether ONE connector row or ONE body/decorrelator fix clears it.
 - A one-off "implement step X for exactly the failing scenario" raises the floor by one; extending
@@ -41,7 +41,7 @@ This ordering principle governs prioritization; preserve it and use it to rank.
 ## The committed test baselines ARE inputs to this index
 
 Five artifacts record known-bad state. **A defect parked in any of them must also appear in the
-index** — per `test/CLAUDE.md`, a finding that stays only in a ratchet is *tracked, not defended*, and
+index** — per `test/AGENTS.md`, a finding that stays only in a ratchet is *tracked, not defended*, and
 a ratchet is where an open defect goes to be forgotten. Read all five every refresh:
 
 | Artifact | What it parks | Failure mode to look for |
@@ -78,7 +78,7 @@ Then read the telemetry (NOT the raw run log — it's huge):
 - `l3-state.json` → `passing` / `total`. **Gotcha:** `len(passed) > len(set(passed))` is EXPECTED
   and correct — distinct TinkerPop scenarios normalize to the same name across feature files
   (e.g. one traversal is a scenario in both `HasKey.feature` and `HasValue.feature`). Report the
-  unique count too, but do NOT treat the difference as a ratchet bug (documented in `test/CLAUDE.md`;
+  unique count too, but do NOT treat the difference as a ratchet bug (documented in `test/AGENTS.md`;
   it has been misdiagnosed more than once).
 - `l3-telemetry.summary.json` → `buckets` (deferral reasons by frequency) and `clusters`
   (contiguous failing areas — "biggest N× near the size" means one fix clears the cluster). The
@@ -148,7 +148,7 @@ picks an item validates it against code then.
 ### 3. Audit technical debt / generic-substrate (subagent, `general-purpose`)
 
 Point it at `src/compiler/`, `src/compiler/rel/`, `src/rel/`, `src/sql/` and `src/execute.ts` (read
-the nested `CLAUDE.md`s first). Also hand it `src/compiler/CLAUDE.md`, whose bright line **refutes the
+the nested `AGENTS.md`s first). Also hand it `src/compiler/AGENTS.md`, whose bright line **refutes the
 cross-layer shape refactors** and states the rule (*a Pass may CONSULT shape; it may never CONSTRUCT
 it*) — tell it not to re-propose those. Ask specifically for **places the
 substrate/lowering could be made more generic** — steps hand-rolling similar SQL that could route
@@ -195,12 +195,12 @@ survey, whose findings live on as index items while the document itself is histo
 linked to it; it was kept once on the old reading, then archived.)
 
 **Keep** in top-level `docs/`: research/vision docs; a plan with UNBUILT phases; and any doc a
-`CLAUDE.md` names as a standing authority (naming, tooling, architecture) rather than as a plan.
+`AGENTS.md` names as a standing authority (naming, tooling, architecture) rather than as a plan.
 When genuinely torn, archive it — a stale plan sitting in top-level `docs/` reads as live work, which
 is the more expensive mistake.
 
 For each move: `git mv docs/X.md docs/archive/` then **repoint every inbound link** — search all
-`*.md` (docs + `CLAUDE.md` files), `src/` code-comment pointers, and `.claude/`. Forms to fix:
+`*.md` (docs + `AGENTS.md` files), `src/` code-comment pointers, and `.claude/`. Forms to fix:
 - `docs/X.md` (prose/backtick) → `docs/archive/X.md`
 - `](./X.md)` (markdown link, from a top-level doc) → `](./archive/X.md)`
 - from a doc already inside `archive/`, a link to a kept top-level doc needs `../`
@@ -262,7 +262,7 @@ the failure mode of this step is dropping a live item along with the narration a
 ## Guardrails
 
 - Run **`mise run L3`** / **`mise run L5-random`**, never bare `bun test` as the entry point (see
-  `test/CLAUDE.md`).
+  `test/AGENTS.md`).
 - Read telemetry JSON, never tail the full L3 log into context. L5's logs ARE small enough to grep —
   filter to `^\(fail\)` and `Counterexample`.
 - **`mise run L5-random` being red is not a blocker** — a NEW signature is already fatal in the ordinary

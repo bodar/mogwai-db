@@ -31,7 +31,7 @@ paths:
   so the assertion lives in `test/multilabel-wire.test.ts` and decodes with the client's reader.
 - **`iterate()` = trailing `.discard()`** — strip it, execute, return no values.
 - **DO SQLite has no user-defined functions, and we do NOT filter in JS.** Anything SQL can't
-  express fails closed with a deferral (root CLAUDE.md decision #3). Text SQL *can* express
+  express fails closed with a deferral (root AGENTS.md decision #3). Text SQL *can* express
   (`containing`/`startingWith`/`endingWith`) stays in SQL (`LIKE`). **`regex` is the only member of
   that class left** — and it is INTENDED work, not a permanent wall
   (`docs/archive/2026-08-12-regex-as-a-barrier-research.md`: a batched barrier behind a trigram prefilter,

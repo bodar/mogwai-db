@@ -1,4 +1,4 @@
-# CLAUDE.md — mogwai-db
+# AGENTS.md — mogwai-db
 
 **Durable facts and guardrails only** — not a changelog, not a progress log. This root file holds
 the CROSS-CUTTING rules; subsystem detail lives next to the code (below) and loads on demand. When
@@ -21,10 +21,10 @@ connects over plain HTTP. Verified against the unmodified `gremlin` JS client at
 
 ## Where subsystem detail lives (loaded on demand)
 
-- `src/sql/CLAUDE.md` — the `q` SQL kernel
-- `src/compiler/CLAUDE.md` — IR passes, the DI object model, fast paths
-- `src/services/CLAUDE.md` — `call()` + Service Registry + full-text search
-- `test/CLAUDE.md` — the conformance ladder, L1–L5 + L8 (L5 = property-based, L8 = the whole suite
+- `src/sql/AGENTS.md` — the `q` SQL kernel
+- `src/compiler/AGENTS.md` — IR passes, the DI object model, fast paths
+- `src/services/AGENTS.md` — `call()` + Service Registry + full-text search
+- `test/AGENTS.md` — the conformance ladder, L1–L5 + L8 (L5 = property-based, L8 = the whole suite
   perturbed under `reverse_unordered_selects`, a gate in `ci`; everything tracks
   tinkerpop `origin/master`, the old version split is gone)
 - `.claude/rules/{wire-protocol,schema-storage,management-api}.md` — glob-scoped, fire on the
@@ -64,11 +64,11 @@ connects over plain HTTP. Verified against the unmodified `gremlin` JS client at
   Read it for the measured route-by-route replacement and its scope rule (performance enters a plan only as a
   regression past 2× against the commit before); residue is in `docs/outstanding-work.md`.
 - `docs/property-based-testing-l5.md` — L5's oracle design space + the two oracles built.
-  Its "architectural lesson" section is CORRECTED by the bright line in `src/compiler/CLAUDE.md` — the
+  Its "architectural lesson" section is CORRECTED by the bright line in `src/compiler/AGENTS.md` — the
   boundary is the anchor rule, not "shape belongs downstream". The shape vocabularies themselves landed
   as the RelIR three-layer boundary (`docs/archive/2026-08-01-relir-build-plan.md` §6·3); the durable rule
   (a Pass may CONSULT shape, never CONSTRUCT it) and the refuted cross-layer refactors live in
-  `src/compiler/CLAUDE.md`
+  `src/compiler/AGENTS.md`
 
 ## Naming
 
@@ -188,7 +188,7 @@ through the session.
 
 Two more tools on that session: **`bun scripts/fix.ts [--organize] [--unused] [--dry] [paths…]`**
 applies TypeScript's own `source.*` code actions (so they cannot disagree with `mise run check`); and
-**`bun scripts/arch-check.ts`** statically checks the Pass role rule from `src/compiler/CLAUDE.md` —
+**`bun scripts/arch-check.ts`** statically checks the Pass role rule from `src/compiler/AGENTS.md` —
 no Pass may reach `ChainFacts` or the fast-path layer — by walking LSP call hierarchy transitively.
 It is a CI gate, not just a tool: `mise run arch`, and `ci` depends on it. Zero violations IS the
 gate — it is deliberately not a ratchet, so a new violation fails the build rather than widening an
@@ -235,7 +235,7 @@ property.
    tool upstream gremlin-js uses); the generated parser imports **`antlr4ng`** (the runtime
    library — different package, don't confuse them). Grammar source is the submodule's
    **`origin/master`** ref — as is everything else now (the old beta.2 conformance pin is gone,
-   see `test/CLAUDE.md`). Track upstream by
+   see `test/AGENTS.md`). Track upstream by
    regenerating (`mise run generate`, byte-stable). We carry one grammar delta in
    `patches/upstream/tinkerpop-06-inject-generic-argument-varargs.patch`: `inject()` admits an already
    supported bound `genericArgument`, so federate can synthesize `inject($map)`. If you find yourself editing generated files,
@@ -261,7 +261,7 @@ property.
    *format*, not the *fact that the user declared a parameter*.
 6. **Nesting composes through ONE mechanism: the scoped-relation connector** (general decorrelation —
    `src/compiler/rel/lower/scoped.ts` + `src/rel/decorrelate.ts`; the rule and its measurements are in
-   `src/compiler/CLAUDE.md`). Every child traversal — `where`/`map`/`project().by`/`group().by`/
+   `src/compiler/AGENTS.md`). Every child traversal — `where`/`map`/`project().by`/`group().by`/
    `coalesce`/`union`/… at any depth — lowers its body with the root's own fold and reconnects through a
    `CONNECTORS` row. A new host is a row; a body that won't lower is fixed in the body's lowering or the
    decorrelator. Never add a correlated route or a `(host, body-shape)` special case. The old ladder of
@@ -337,7 +337,7 @@ remaining cross-cutting substrate.
   serial instead of the cored fan-out). This is now ENFORCED, not just asked: a project PreToolUse Bash
   hook (`.claude/hooks/reroute-bun-test.ts`, wired in `.claude/settings.json`) transparently rewrites a
   bare `bun test [args]` into `mise run test [-- args]` (and denies a `bun test` buried in a compound
-  command rather than mis-rewriting). See `test/CLAUDE.md`. Build graph:
+  command rather than mis-rewriting). See `test/AGENTS.md`. Build graph:
   `submodule ─▶ install ─▶ {check, test, build} ─▶ ci`; CI just runs `mise run ci`. **`install` depends on `submodule` and that edge is load-bearing** — `gremlin` is a
   `link:` dep resolving to the submodule-built client, so `bun install` FAILS (rather than falling
   back to npm's beta.2) if the submodule has not registered the link. Consequence: nothing is
@@ -429,7 +429,7 @@ remaining cross-cutting substrate.
   *uncaught exception* to workerd, which logs a stack and counts it in the DO's error rate, so
   every user typo would read as a DO crash in production observability. The DO-side stack travels
   with the value and is rethrown on the caller side, so nothing that was diagnosable stops being so.
-  Test-output discipline follows from the same rule and lives in `test/CLAUDE.md`.
+  Test-output discipline follows from the same rule and lives in `test/AGENTS.md`.
 - **A SECOND storage seam, `IoStore` (`src/iostore.ts`), hides where a graph's DOCUMENTS live** —
   `Sql` hides where its rows do. ASYNC (an object store's get/put are promises, which costs nothing
   because `io()` is a barrier service): a rooted directory on Bun (`$MOGWAI_IO_DIR`, so a path cannot

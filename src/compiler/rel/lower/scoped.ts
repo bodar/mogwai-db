@@ -1226,7 +1226,7 @@ function seedExpressions(rel: Rel, names: readonly string[], host: Rel): SeedExp
       if (readsBody) return null;
     }
     // INLINED ONCE, never re-spelled: a computed column read more than once here would be computed again at
-    // each read (an expression referenced N times is computed once — root CLAUDE.md), and down a value run
+    // each read (an expression referenced N times is computed once — root AGENTS.md), and down a value run
     // (`toUpper().toLower()…`) that doubles per step. Such a body stays a subquery, which names the column.
     const reads = new Map<string, number>();
     forEachExpr(e, (node) => { if (node.kind === 'col' && node.rel === input.id) reads.set(node.name, (reads.get(node.name) ?? 0) + 1); });

@@ -25,7 +25,7 @@ export MISE_VERSION_CHECK=0
 
 # Inject the web-session notes. For SessionStart (unlike most hook events) STDOUT is added to
 # Claude's context, so this `cat` is the entire delivery mechanism — which is why the notes
-# live in a file no `CLAUDE.md` references: a local session never loads facts that only hold
+# live in a file no `AGENTS.md` references: a local session never loads facts that only hold
 # in a web session. Runs first so it does not depend on any step below succeeding.
 #
 # Guarded on existence because the notes are context, never a prerequisite: a missing file

@@ -3,7 +3,7 @@ import { GraphQLTranslationError } from './translate.ts';
 // ---------- GraphQL variables → Gremlin bound parameters (§6) ----------
 //
 // A GraphQL variable is the user's own statement that a value CHANGES — which is exactly what a Gremlin
-// bound parameter is for, and what CLAUDE.md's bind rule asks (`docs/2026-08-07-graphql-front-end-plan.md`
+// bound parameter is for, and what AGENTS.md's bind rule asks (`docs/2026-08-07-graphql-front-end-plan.md`
 // §6): a variable BINDS, a literal typed inline in the document INLINES. So `where: { age: { gt: $min } }`
 // with `variables: { min: 30 }` emits `has('age', P.gt(gqv0))` and carries `{ gqv0: 30 }` in the params
 // map the compiler already binds — never inlines 30, so two calls with different `min` share one cached

@@ -2,7 +2,7 @@
 // pure function a unit test can drive (`closure-ratchet.test.ts`).
 //
 // A cell's RATE alone is not the ratchet: one body newly declined while another is newly answered holds the rate
-// level, and the connector has still stopped closing over a body it closed over before (root CLAUDE.md decision
+// level, and the connector has still stopped closing over a body it closed over before (root AGENTS.md decision
 // 6). So the ratchet is per QUERY: every cell lists the queries that decline now and did not when recorded
 // (`fresh`), whatever its rate did, and any fresh decline fails — printed with the newly answered query it was
 // swapped for, when there is one. An INTENDED new decline (a query text that should be refused) is a re-record

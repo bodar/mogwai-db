@@ -101,7 +101,7 @@ export function adjacencyCte(scope: EdgeScope): Expression {
  *  missing/absent value); `undefined` → the constant `1` (hop distance — the unweighted shortest-path
  *  case, which still wants a `w` column). The key is a parsed literal (the user's Gremlin / a config
  *  param naming a property), so it INLINES as a kernel `textLiteral` — no bind (the bind rule, root
- *  CLAUDE.md); the only bind is the optional label filter, as in {@link adjacencyCte}. */
+ *  AGENTS.md); the only bind is the optional label filter, as in {@link adjacencyCte}. */
 export function weightedAdjacencyCte(scope: EdgeScope, weightKey: string | undefined): Expression {
   const w = weightKey === undefined ? q`1`
     : q`COALESCE((SELECT value FROM edge_properties WHERE edge = edges.id AND key = ${textLiteral(weightKey)}), 0)`;

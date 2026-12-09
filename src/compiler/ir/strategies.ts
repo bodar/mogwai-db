@@ -169,7 +169,7 @@ export function markProductiveBy(steps: Step[]): Step[] {
 // is not something the generic child compilers can build rows for — `local(__.valueMap().count())`
 // fails the same way. But nothing here needs those rows: the answer is knowable from the body's
 // terminal alone. Teaching the gate to compile a shape purely to discard the result would be new
-// machinery serving no question (steps/CLAUDE.md: separate "the seam cannot EXPRESS this" from "the
+// machinery serving no question (steps/AGENTS.md: separate "the seam cannot EXPRESS this" from "the
 // seam cannot be HANDED this" — here it is neither; the seam is not NEEDED).
 //
 // It also closes the disable-safety hole properly rather than symmetrically. The alternative was to

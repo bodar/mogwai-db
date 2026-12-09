@@ -110,7 +110,7 @@ test('L3 conformance ratchet — official TinkerPop cucumber suite over GraphBin
   // reads its shape, and the committed floor was recorded from it. Only how cucumber is DRIVEN
   // changed here — swapping the counting to message envelopes in the same step would have moved the
   // transport and the measurement at once, and the count has subtleties that were misdiagnosed twice
-  // (see test/CLAUDE.md on repeated scenario names).
+  // (see test/AGENTS.md on repeated scenario names).
   const { stdout: out } = await runFeatures({
     paths: [FEATURES],
     imports: [STEPS, GLV_COMPAT],

@@ -2,7 +2,7 @@
 //
 // It reads the WIRE BYTES, not the `gremlin` client's decoded JS values, because the client decodes an
 // Int and a Double to the same JS `number` — and `3` vs `3.0` is a wrong answer a user sees (root
-// CLAUDE.md: "a wrong number class where the user sees it"). Both sides of a comparison go through this
+// AGENTS.md: "a wrong number class where the user sees it"). Both sides of a comparison go through this
 // file: mogwai's `Framed.buf` in the test, and TinkerGraph's HTTP response body in the one-off golden
 // generator (`scripts/workload-goldens/generate.ts`), so the two can only disagree about the ANSWER.
 //

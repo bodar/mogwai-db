@@ -180,7 +180,7 @@ function holdsDynamicLiteral(node: ParseTree): boolean {
 // pair where `name != null` means the client declared a VARIABLE and `name == null` means a value
 // provided literally in the traversal. We carry the canonical `type` alongside (the truth a resolved
 // JS value can't spell — a `5L` long vs a `5` int). It is an IR fact ABOUT the argument, not a
-// wire-format concept leaking in (root CLAUDE.md #5), exactly as the parallel `argTypes` array was.
+// wire-format concept leaking in (root AGENTS.md #5), exactly as the parallel `argTypes` array was.
 export interface Arg {
   /** The resolved value: a scalar, a tagged token (`{scope}`/`{token}`/…), a `Pred`, a `{nested}`
    *  traversal, a JS Map/Set, or a bracketed-list array. A parameter still exposes its resolved
@@ -522,7 +522,7 @@ export function extractStrategies(tree: any, params: ParamEnv): StrategyUse {
  * The seed is a whole `Arg` — value + canonical type + wire-parameter name — rather than a
  * value/`initType` pair, because that pair could not carry the third fact and the one place that
  * rebuilt an `Arg` out of it therefore dropped it: a parameterized seed (`withSack($x)`) lost its
- * name and inlined where the bind rule says it binds (root `CLAUDE.md`, "A BIND SERVES A USER
+ * name and inlined where the bind rule says it binds (root `AGENTS.md`, "A BIND SERVES A USER
  * PARAMETER").
  *
  * `operator` is absent for a bare `withSack(seed)`, which merges nothing — the two-argument form is
@@ -601,7 +601,7 @@ export function extractSourceOptions(tree: any, params: ParamEnv): Map<string, a
  *  Each constant is its declaring `Arg` — value, TYPE and parameter name — never the bare value: a
  *  `withSideEffect('k', UUID(…))` is a uuid the JS value spells as text, and the registry that kept only
  *  the value made every reader re-infer `string` (and write a uuid as a label). Flattening it here was
- *  the same lossy step CLAUDE.md's parameter rule deletes at `frontend.ts`, applied to a constant. */
+ *  the same lossy step AGENTS.md's parameter rule deletes at `frontend.ts`, applied to a constant. */
 export type SideEffectConstants = ReadonlyMap<string, Arg>;
 
 export function extractSideEffects(tree: any, params: ParamEnv): SideEffectConstants {
@@ -704,7 +704,7 @@ function walkArgs(node: any, out: Arg[], params: ParamEnv): void {
   // (`vendor/tinkerpop/gremlin-language/src/main/antlr4/Gremlin.g4:1738-1741`), NOT as the
   // `nullLiteral` rule the generic-literal path goes through — so the generic recursion below reached a
   // terminal it did not recognise and DROPPED the argument. That is the failure mode the root
-  // `CLAUDE.md` calls the worse mirror of a missing lowering: nothing is even asking, because a lowering
+  // `AGENTS.md` calls the worse mirror of a missing lowering: nothing is even asking, because a lowering
   // cannot decline on an argument it never sees. `hasKey(null)` arrived as `hasKey()` with an EMPTY arg
   // list, so a positional arity was silently one short and `hasKey(null, 'age')` was indistinguishable
   // from `hasKey('age')` (the same ANSWER there, by luck of null never matching — but by luck).

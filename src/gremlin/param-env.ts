@@ -10,7 +10,7 @@ import { declaredParamTypes, mapSlot, storedScalar, type MapEntryType, type Type
  * re-parses (a `union()` arm, a `local()` body, a strategy's nested criterion) passed `params` alone, so
  * a `Long` parameter written inside a branch was stored — and framed — as the `Int` its JS value spells.
  * With the type inside the env there is nothing separate to forget. A user PARAMETER's type is a
- * first-class IR fact (root `CLAUDE.md`, locked decision 5); this is the one place it is carried.
+ * first-class IR fact (root `AGENTS.md`, locked decision 5); this is the one place it is carried.
  */
 export interface ParamEnv {
   readonly values: Readonly<Record<string, any>>;

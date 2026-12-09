@@ -4,7 +4,7 @@
 // label seeds the incoming traverser, each pattern re-roots at its start alias and JOINS its movement
 // on, and the end either widens the alias channels (a bind) or adds an equality constraint (a back
 // edge). What these snapshots pin is that structure — a join per hop, a constraint per back edge, and
-// the bindings MAP at a terminal — not byte identity (see CLAUDE.md "SQL snapshots assert semantic
+// the bindings MAP at a terminal — not byte identity (see AGENTS.md "SQL snapshots assert semantic
 // equivalence"). The result-shape half is covered by test/compiler tests and L3.
 import { test, expect, describe } from 'bun:test';
 import { read, run, seededStore } from '../support/harness.ts';

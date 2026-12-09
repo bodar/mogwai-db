@@ -398,7 +398,7 @@ export function seededLeftFold(
   const literal = constLit(policy.seed);
   if (!literal) return null;
   // A numeric seed is CAST to its class's storage class: a user PARAMETER binds as INTEGER on Bun and
-  // REAL on DO (root CLAUDE.md), and the walk reads the accumulator's storage class as its class.
+  // REAL on DO (root AGENTS.md), and the walk reads the accumulator's storage class as its class.
   const seed: Expr = seedCls === 'int' || seedCls === 'long' ? { kind: 'cast', arg: literal, to: 'int' }
     : seedCls === 'double' ? { kind: 'cast', arg: literal, to: 'real' } : literal;
   const staticTag = staticTypeOf(type);

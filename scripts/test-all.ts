@@ -13,7 +13,7 @@
  * This is a shard-and-MERGE orchestrator, which is why it is code and not a set of mise tasks: mise
  * parallelises heterogeneous TASKS in a DAG, but it cannot merge one job's sharded output into a
  * single legible PASS/FAIL report, and its bracket set would have to be hand-listed (losing the
- * derived-totality property). Same reasoning as rel-sweep.ts's self-sharding. See the plan/CLAUDE.md.
+ * derived-totality property). Same reasoning as rel-sweep.ts's self-sharding. See the plan/AGENTS.md.
  *
  * ## Output — the answer to interwoven parallel output
  *

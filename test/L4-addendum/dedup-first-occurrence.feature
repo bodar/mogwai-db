@@ -7,7 +7,7 @@ Feature: mogwai addendum — dedup() keeps the FIRST occurrence, so an ordered s
   # defeating it), which made the whole family order-free and left the answer to SQLite's scan
   # order. It is now a GROUP BY with `MIN(encounter)`: the same set barrier, plus the order.
   #
-  # These are `ordered` assertions deliberately — per test/CLAUDE.md that is only worth writing if
+  # These are `ordered` assertions deliberately — per test/AGENTS.md that is only worth writing if
   # it survives `mise run test:perturbed`, and this family now does at root and in a child scope.
   # @gap:dedup-first-occurrence marks the family.
 

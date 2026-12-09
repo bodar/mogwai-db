@@ -6,7 +6,7 @@ the design space, the oracles not built, and the architectural lessons the work 
 ## The problem L5 exists to solve
 
 L1–L4 all assert about traversals **someone wrote down** — a fixed corpus, a snapshot, a Gherkin
-scenario. The goal `test/CLAUDE.md` states they cannot measure is the **ceiling**: "generic lowering
+scenario. The goal `test/AGENTS.md` states they cannot measure is the **ceiling**: "generic lowering
 that composes the full nested Gremlin grammar at any valid depth/combination". A rising L3 count is a
 *side effect* of ceiling work, never a measurement of it — the corpus samples the compositions
 TinkerPop's authors happened to write, and says nothing about depth-4 nestings nobody wrote. A
@@ -26,7 +26,7 @@ Three built.
 | | Oracle | Cost | Covers | Status |
 |---|---|---|---|---|
 | 1 | **Fast-path differential** — `run(q, on) ≡ run(q, off)` | lowest | the six optimized lowerings | **built** |
-| 2 | **Transparent-wrapper equivalence** — if `q` yields rows so must `local(q)` / `union(q)` / `filter(__.identity())`-wrapped `q` | low | the silent-`[]` class CLAUDE.md flags twice | **built** — folded into 3 (same comparison + harness) |
+| 2 | **Transparent-wrapper equivalence** — if `q` yields rows so must `local(q)` / `union(q)` / `filter(__.identity())`-wrapped `q` | low | the silent-`[]` class AGENTS.md flags twice | **built** — folded into 3 (same comparison + harness) |
 | 3 | **Metamorphic laws** — `out(l) ≡ outE(l).inV()`, `count() ≡ fold().count(local)`, `where(b) ⊎ where(not(b)) = identity` | medium | semantics BOTH lowerings share | **built** (`laws.ts`, `metamorphic.test.ts`) |
 | 4 | **Fail-closed discipline** — every outcome is rows or a *clear deferral*, never a raw `TypeError`/SQLite error | low | the guardrail's own claim | **built** (below) |
 
@@ -201,7 +201,7 @@ became floor.
 
 **This section originally drew the wrong lesson from its own evidence.** Corrected here rather than
 deleted, because the coarse version got cited. The durable authority on the boundary is the bright line
-in `src/compiler/CLAUDE.md`.
+in `src/compiler/AGENTS.md`.
 
 The case: non-productive `by(key)` at `order()`, implemented as a `decoration` **Pass** injecting
 `has(key)` before the order — one central place, all four of `order()`'s lowering routes inheriting it.
@@ -236,7 +236,7 @@ convention — this repo has the receipt in `FastPath.equivalentWhen`, a require
 never been checked.
 
 Keep the proportion in view: of 36 diagnosed defects, exactly **one** was missing shape information —
-this revert — and it argues against shape-in-the-IR rather than for it (`src/compiler/CLAUDE.md`, the
+this revert — and it argues against shape-in-the-IR rather than for it (`src/compiler/AGENTS.md`, the
 base rate).
 
 What survives unchanged is the *mechanical* conclusion: the way to avoid N divergent copies in the
@@ -254,4 +254,4 @@ lowering ever sees the removed step.
 
 Remaining compiler and oracle work lives in `docs/outstanding-work.md`. `L5-random` (`mise run
 L5-random`) is the larger, deliberately random sweep — its findings get diagnosed into `known.ts` (or
-fixed) and, per `test/CLAUDE.md`, promoted into an L4 `.feature` so the floor rises permanently.
+fixed) and, per `test/AGENTS.md`, promoted into an L4 `.feature` so the floor rises permanently.

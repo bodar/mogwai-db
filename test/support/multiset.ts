@@ -7,7 +7,7 @@ import type { Framed } from '../../src/execute.ts';
  * row carrying `SUM(bulk)`; the generic UNION-ALL form emits `bulk` separate rows ("same result, more
  * rows", per the flag's own comment). Both denote the same multiset of traversers, so summing bulk per
  * distinct value is what makes them comparable — and it is also just what a traverser multiset IS
- * (root `CLAUDE.md`: "Traversers are multisets"). Expanding bulk into literal copies would be
+ * (root `AGENTS.md`: "Traversers are multisets"). Expanding bulk into literal copies would be
  * equivalent but is not an option: collapse exists precisely because the walk count it folds up can be
  * exponential.
  *
@@ -63,7 +63,7 @@ export const traverserCount = (rows: readonly { readonly bulk?: number | bigint 
 
 /** A raw row set as a traverser multiset: sorted `value*totalBulk`, with `bulk` excluded from the
  *  value so the same traversers compare equal however the plan spelled them. Summing per distinct
- *  value is not a weakening — it is what a multiset IS (root `CLAUDE.md`: "Traversers are
+ *  value is not a weakening — it is what a multiset IS (root `AGENTS.md`: "Traversers are
  *  multisets") — and it keeps every real multiplicity under assertion, which is what the
  *  trimmed-bulk slices depend on: a total of 2 against 3 still fails. */
 export const rowMultiset = (rows: readonly any[]): readonly string[] => {

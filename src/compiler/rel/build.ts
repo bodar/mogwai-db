@@ -520,7 +520,7 @@ export const notProduced = (pred: Expr): Expr =>
 
 /**
  * DATA CROSSES AS A `json_each` RELATION — the ONE builder for a set whose size is a function of DATA (root
- * `CLAUDE.md`: such a set crosses the seam as ONE JSON value, exploded in-query, never as N binds or as
+ * `AGENTS.md`: such a set crosses the seam as ONE JSON value, exploded in-query, never as N binds or as
  * statement text). Every site lands through here: a bound collection (`jsonEachSet` — `within($list)`,
  * `V($ids)`, `hasLabel($labels)`, the value/ranked-order resumes), an unfolded collection parameter
  * (`inject($xs).unfold()`, `inject($m).unfold()` — `explodeMembers`), a federated landing (`foreign.ts`), a
@@ -597,7 +597,7 @@ export interface SpelledJsonArray { readonly json: string }
 /**
  * A collection PARAMETER exploded to a one-column relation of its members (`sv`) — the whole array
  * crosses as ONE `jsonb(?)` bind (named, so repeated uses dedup at render) and `json_each` explodes it
- * IN-QUERY, so its data never enters the statement text (root `CLAUDE.md`'s data-sized-set rule). This
+ * IN-QUERY, so its data never enters the statement text (root `AGENTS.md`'s data-sized-set rule). This
  * is the shared kernel behind every "a bound collection is a set membership" site — a `within($list)`
  * predicate (`predicate.ts`), a `V($ids)` id list and a `hasLabel($labels)` name list here — and the
  * NAMED mode of `jsonEachRelation`, so a collection past a DO value splits like any other set.
@@ -945,7 +945,7 @@ export const typedNodeOnce = (value: Expr, vtype: Expr, fresh: Minter): Expr =>
  * = the `vertex_properties` rowid, TinkerPop's `Property` handle) and its meta-properties (`meta`).
  *
  * Emitted ONLY on the `detached` compile path (`runForeign()`), so an ordinary read's property stays `{t,v}`.
- * `meta` rides as `json(...)` — a BLOB cannot cross the JSON transport (root `CLAUDE.md`), and a null
+ * `meta` rides as `json(...)` — a BLOB cannot cross the JSON transport (root `AGENTS.md`), and a null
  * meta column becomes JSON null, which the decoder reads as no meta-properties.
  */
 export const typedNodeDetached = (value: Expr, vtype: Expr, vpid: Expr, metaJson: Expr, exact?: Expr): Expr => ({

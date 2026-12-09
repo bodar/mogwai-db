@@ -6,7 +6,7 @@
  *   bun scripts/ladder-check.ts --record   bank the current counts                     (`mise run ladder-record`)
  *   bun scripts/ladder-check.ts --verbose  print every file's count
  *
- * WHY. Root CLAUDE.md locked decision 6: nesting composes through ONE mechanism, the scoped-relation
+ * WHY. Root AGENTS.md locked decision 6: nesting composes through ONE mechanism, the scoped-relation
  * connector (`src/compiler/rel/lower/scoped.ts` + `src/rel/decorrelate.ts`). The pattern it replaces — a
  * correlated route or a `(host, body-shape)` special case per need — is what grew ~890 decline sites and a 98%
  * decline rate at depth 5 (`docs/2026-11-15-compositional-coverage-plan.md` §1). Its §4 names the metric
@@ -101,7 +101,7 @@ if (failures.length) {
   console.error([
     '',
     'A new `return null` in src/compiler/rel/ is a new decline site. Nesting composes through ONE mechanism, the',
-    'scoped-relation connector (root CLAUDE.md, locked decision 6): route the case through a CONNECTORS row, the',
+    'scoped-relation connector (root AGENTS.md, locked decision 6): route the case through a CONNECTORS row, the',
     "body's own lowering, or one rule in src/rel/decorrelate.ts — never a new correlated route or (host, body-shape)",
     'case. If the decline is genuinely right, re-record with `mise run ladder-record` and give the REASON in the',
     'commit message.',

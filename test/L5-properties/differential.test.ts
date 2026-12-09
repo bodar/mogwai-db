@@ -7,7 +7,7 @@
 //               compositions somebody already wrote down.
 //   GENERATED — fast-check walking the shape lattice (shape.ts). Narrower vocabulary, unbounded
 //               compositions: it reaches nesting depths and step combinations no corpus contains,
-//               which is the "ceiling" test/CLAUDE.md asks about and the floor cannot measure. It
+//               which is the "ceiling" test/AGENTS.md asks about and the floor cannot measure. It
 //               found 16 of the 17 signatures in the first sweep; the corpus found the other 1.
 //
 // Both are gated against the same ratchet (known.ts). The seed is FIXED at 42 today — everywhere, not
@@ -18,7 +18,7 @@
 // rather than pinning the seed and moving discovery to a run nobody remembers. Whatever draw rule is
 // chosen must keep CI and local identical. Index item 0d;
 // docs/property-based-testing-l5.md "Seeds". `mise run L5-random` is the deeper sweep;
-// anything it finds gets diagnosed into known.ts (or fixed) and, per test/CLAUDE.md, promoted into an
+// anything it finds gets diagnosed into known.ts (or fixed) and, per test/AGENTS.md, promoted into an
 // L4 `.feature` so the floor rises permanently.
 import { test, expect, describe } from 'bun:test';
 import { readFileSync } from 'node:fs';

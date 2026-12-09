@@ -35,7 +35,7 @@ import type { Arg } from '../../gremlin/frontend.ts';
  *  `±Infinity` HAS a SQLite literal: `9e999` overflows to `+Inf` and `-9e999` to `-Inf`, both stored as
  *  a real (`typeof(9e999)` = `'real'`, `9e999 > 1e308` is true), identical in SQL to a bound Infinity —
  *  so binding it spent a parameter to reach the same value a literal reaches for free (the root
- *  `CLAUDE.md` bind rule: a value the compiler already holds is a constant).
+ *  `AGENTS.md` bind rule: a value the compiler already holds is a constant).
  *
  *  ⚠️ **`NaN` FOLDS TO `null` here — and is admitted only where that is never observed.** SQLite has no
  *  NaN: it is `NULL` however it arrives (`typeof(9e999-9e999)` = `'null'`), so this states the collapse
@@ -88,7 +88,7 @@ export const countLit = (n: number): Expr => Number.isSafeInteger(n) ? compilerI
  *  a scalar operand, applied to the one place a count can honestly stay a `?`.
  *
  *  It is NOT the general count seam: `range`'s `hi−lo` and the collapsed-relation band must be computed
- *  at compile time (and `range`'s `lo>hi` throws a validation SQL cannot carry — root `CLAUDE.md`
+ *  at compile time (and `range`'s `lo>hi` throws a validation SQL cannot carry — root `AGENTS.md`
  *  "fail closed"), so those callers REDUCE the value (pass `paramName = null`, `countLit`) at the last
  *  responsible moment, exactly as `unrollFixedRepeat` reduces `times($x)`
  *  (docs/archive/2026-08-05-parameters-are-the-only-binds.md B3). A non-integer that somehow reached here has no

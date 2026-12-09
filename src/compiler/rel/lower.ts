@@ -3855,7 +3855,7 @@ export interface Lowering {
   /**
    * The services this chain's `call()` steps name, RESOLVED — a settled environment, not the
    * registry. `servicesNamedBy` (`services/params/call-params.ts`) does the lookup at the DI
-   * boundary, because a `ServiceRegistry` is an ambient capability and `compiler/CLAUDE.md` keeps
+   * boundary, because a `ServiceRegistry` is an ambient capability and `compiler/AGENTS.md` keeps
    * those out of a lowering. Same category as `sideEffects` below: a constant environment resolved
    * once and read here as data. An absent name simply is not in the map, and the call declines.
    */
@@ -7038,7 +7038,7 @@ function mergeFromTraversal(
     type: typeOf(...driver.type.cols, meta('morigin', 'int', true), meta(MAP_COL, 'json', true)),
   });
   // `json()` the map, not `jsonb`: the stream is SNAPSHOTTED below and a retained binding travels as JSON
-  // (`src/program.ts`), which a raw `jsonb` blob cannot (the root `CLAUDE.md` bind rule). `mergeVFromMap`'s
+  // (`src/program.ts`), which a raw `jsonb` blob cannot (the root `AGENTS.md` bind rule). `mergeVFromMap`'s
   // own `inputRows` re-`json()`s a `json`-typed column, so text here is what both readers want.
   const mapStream = make.project({
     id: fresh('p'), input: joined, channels: keep,

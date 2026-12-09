@@ -3,7 +3,7 @@
 // `host-totality.test.ts` demands that every child-taking position the front end can produce is either a
 // `CONNECTORS` row (`src/compiler/rel/lower/scoped.ts`, mirrored as `CONNECTOR_HOSTS` in `ir/analyze.ts`) or
 // an entry here. So a new host cannot quietly get a route of its own: it is a CONNECTORS row, or it is written
-// down here with why not and what would let it be one (root CLAUDE.md, locked decision 6).
+// down here with why not and what would let it be one (root AGENTS.md, locked decision 6).
 //
 // KEYS. A plain step name is the step's ARGUMENT position (`sideEffect(__.x)`); `<step>.by` / `<step>.with`
 // is that step's `by()`/`with()` MODULATOR position (`path().by(__.x)`). `P(traversal)` is a predicate's

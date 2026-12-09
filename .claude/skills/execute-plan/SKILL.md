@@ -17,7 +17,7 @@ If no plan path was given, ask for one (or the section to work) — do not inven
 1. **Land on current trunk.** `git fetch origin trunk` and rebase/reset your working state onto it.
    Trunk is the working branch (a web session cannot push anywhere else). Everything below assumes you
    are building on the real tip, not the shallow-clone stub.
-2. **Read the plan once, end to end**, and read every `CLAUDE.md` in the subsystems it touches. Note
+2. **Read the plan once, end to end**, and read every `AGENTS.md` in the subsystems it touches. Note
    which items look already-done, superseded, or wrong — you will confirm each against code at the
    moment you pick it up, not now.
 
@@ -35,18 +35,18 @@ For each logical item, smallest shippable unit first:
    frame). Prefer extending a generic seam so a whole family lowers at once over special-casing one
    shape. **If a deferral can be dissolved by widening the seam instead of throwing, widen the seam.**
    **For anything nested — a child traversal under any host — the seam is the scoped-relation
-   connector** (root `CLAUDE.md` locked decision 6, `src/compiler/CLAUDE.md`): a new host is a
+   connector** (root `AGENTS.md` locked decision 6, `src/compiler/AGENTS.md`): a new host is a
    `CONNECTORS` row, a body that won't lower is fixed in the body's lowering or `src/rel/decorrelate.ts`.
    Never add a correlated route or ladder rung. Check with `mise run coverage` (the depth curve) and the
    host-closure ratchet that the fix composes at depth 2–3, not just at the named scenario.
 3. **Cite the references.** Every semantics or lowering decision is grounded in upstream *at the pin*,
    cited as a checkable path: `vendor/tinkerpop/gremlin-core/...` (and `gremlin-language`,
    `gremlin-test`) for Gremlin's WHAT and WHY, `vendor/calcite/...` for algebra and rel→SQL lowering.
-   In doubt about semantics, read the vendored reference — do not reason it out (CLAUDE.md, "Semantics
+   In doubt about semantics, read the vendored reference — do not reason it out (AGENTS.md, "Semantics
    traps").
 4. **Prove it green.** Run **`mise run ci`** and read the VERDICT IN THE OUTPUT — never trust a piped
    exit code, which is always the pager's, not the task's (a pipe drops the real code; this shipped a
-   red commit once — CLAUDE.md, "Tooling"). A green run ends with the `ci` task's `CI passed`; a red run
+   red commit once — AGENTS.md, "Tooling"). A green run ends with the `ci` task's `CI passed`; a red run
    prints mise's terminal `ERROR task failed` plus a loud `── ✗ FAILED (exit N): <task>` line per failing
    task (from the tee shell). So `mise run ci 2>&1 | tail` now tells the truth if you READ it; for a
    programmatic gate, run it UNPIPED (`mise run ci; [ $? -eq 0 ]` — mise's own exit is truthful) or
@@ -83,7 +83,7 @@ larger move:
   rung**, which is the standing direction for the compiler.
 
 **Blast radius is never, by itself, a reason not to do the principled thing.** An LSP rename costs the
-same at 1,200 references as at 12 (CLAUDE.md, "Naming"); the type-aware tools (`scripts/refs.ts`,
+same at 1,200 references as at 12 (AGENTS.md, "Naming"); the type-aware tools (`scripts/refs.ts`,
 `rename.ts`, `rename-batch.ts`, `move.ts`) exist precisely so reach is cheap. The only real questions
 are *is it principled* and *does it compound* — if yes, take the wider cut even when it is bigger than
 the item that revealed it.
@@ -96,7 +96,7 @@ Keep going autonomously. Stop and hand back **only** for:
   and the code/references do not settle it. Use `AskUserQuestion` with enough context to answer without
   scrolling, then continue.
 - a **hard block** — you are stuck (a failure you cannot root-cause, a missing capability, a dependency
-  you may not add without approval per CLAUDE.md's working rules).
+  you may not add without approval per AGENTS.md's working rules).
 - **out of work** — every verified item in the plan is landed or dissolved.
 
 Do not stop merely because an item got bigger, because the diff is wide, or because CI went red once —

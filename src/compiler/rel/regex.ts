@@ -10,7 +10,7 @@ import { compilerParamName } from '../../rel/expr.ts';
 // ---------- regex as a barrier — `has(key, TextP.regex(...))`, on the RelIR route ----------
 //
 // DO SQLite has no regex function and this project does not filter the TRAVERSAL row-at-a-time
-// (root `CLAUDE.md` decision #3), so `regex` cannot lower to SQL like `containing`/`startingWith`
+// (root `AGENTS.md` decision #3), so `regex` cannot lower to SQL like `containing`/`startingWith`
 // (LIKE) do. It lowers instead as a BARRIER — the one admissible home for a non-SQL predicate
 // (`docs/archive/2026-08-12-regex-as-a-barrier-research.md`): a SQL head narrows and projects the candidate
 // VALUES, a single BATCHED JS transform applies the regex over them, and the survivors re-inject as

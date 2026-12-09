@@ -94,7 +94,7 @@ export function isWrite(q: string): boolean {
 /**
  * Is this traversal's RESULT legitimately nondeterministic?
  *
- * It lives here, beside `isWrite`, for the reason `test/CLAUDE.md` gives for `seeded`: the census
+ * It lives here, beside `isWrite`, for the reason `test/AGENTS.md` gives for `seeded`: the census
  * and L5 both need the answer and neither owns it. The census withholds a digest for these; L5's
  * fast-path DIFFERENTIAL must skip them outright, because it compares two runs and a random result
  * differs between any two runs whatever the fast paths do.

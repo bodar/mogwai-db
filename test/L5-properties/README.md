@@ -83,7 +83,7 @@ and catches pairs whose errors cancel when both are off.
 A **bulk-weighted multiset**: `hex(GraphBinary value) → Σ bulk`. This is the only comparison that
 survives `movementCollapse`, which emits one row carrying `SUM(bulk)` where the generic form emits
 `bulk` separate rows — the same traverser multiset in two representations. It is also just what a
-traverser multiset *is* (CLAUDE.md: "Traversers are multisets"). Expanding bulk into literal copies
+traverser multiset *is* (AGENTS.md: "Traversers are multisets"). Expanding bulk into literal copies
 would be equivalent but is not an option: collapse exists because the walk count it folds can be
 exponential.
 

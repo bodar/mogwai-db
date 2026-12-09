@@ -366,7 +366,7 @@ function assembler(bindings: ReadonlyMap<string, Binding>, budget?: CompileBudge
       const [rel, name] = key.split('\0') as [string, string];
       const spelled = b.scope.get(rel)?.get(name);
       if (spelled && subqueryCols.has(spelled) && (n > 1 || once(spelled))) return true;
-      // A COMPUTED column read more than once is computed ONCE too (root CLAUDE.md: "an expression referenced
+      // A COMPUTED column read more than once is computed ONCE too (root AGENTS.md: "an expression referenced
       // N times is computed ONCE … never re-inlined at each use") — not only a subquery: a value run inlined
       // into each next step (`substring(0,4)` spells its input three times) otherwise grows its text by that
       // factor per step, in a correlated body where no CTE can hold it (measured: six steps under
@@ -913,7 +913,7 @@ function assembler(bindings: ReadonlyMap<string, Binding>, budget?: CompileBudge
    * relation the plan marked `snapshot` — is its rows arriving as one JSON bind. Positional `$[i]`
    * because a retained result is a RELATION: the binding's declared type is the authority for every
    * column, so there is nothing to infer here. The `$[i]` path is a constant the compiler holds, so it
-   * inlines as a literal and spends none of the DO's 100 parameters (root CLAUDE.md, the bind rule).
+   * inlines as a literal and spends none of the DO's 100 parameters (root AGENTS.md, the bind rule).
    */
   const refSource = (r: Extract<Rel, { readonly kind: 'ref' }>): { item: FromItem; cols: Cols } => {
     const bound = bindings.get(r.name);

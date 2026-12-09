@@ -6,7 +6,7 @@
  *
  * Three flags that cannot live in `tsconfig.json` — `noUnusedLocals`, `noUnusedParameters`,
  * `verbatimModuleSyntax`. Generated `parser/` fails 24 of them and must never be hand-edited
- * (root CLAUDE.md, locked decision 2), and every config-level way to exempt it was measured and
+ * (root AGENTS.md, locked decision 2), and every config-level way to exempt it was measured and
  * does not work: `include`/`exclude` only filter the ROOT set (an imported file is still checked
  * with the root config's flags, so `parser/` returns via src/gremlin/frontend.ts); project
  * references would scope it but `composite` requires emit (TS6310) and this project is `noEmit` by

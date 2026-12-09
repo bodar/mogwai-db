@@ -16,7 +16,7 @@ import { isNested, parseGremlin, stepChain, type Step } from '../../gremlin/fron
 // (`docs/archive/2026-08-26-federate-pushdown-design.md`).
 //
 // It is DATA, no behaviour — the `ChainFacts` pattern (`analyze.ts`): a static walk over the post-`from`
-// steps, one record for the whole tail. Consulted, never constructed (`src/compiler/CLAUDE.md`): a
+// steps, one record for the whole tail. Consulted, never constructed (`src/compiler/AGENTS.md`): a
 // reader may DECLINE on it, and the safe default it only NARROWS is "fetch everything" — a wrong demand
 // must degrade to over-fetching, never to a wrong answer. This phase computes it and routes the decline
 // check through it (behaviour-preserving); later phases let it shape the fetch.
@@ -259,7 +259,7 @@ export interface PushablePrefix {
 
 /** The longest remote-safe prefix of the tail `steps.slice(barrier + 1)`. `params` resolves label reads
  *  faithfully (`labels.ts`). A step that is local-dependent (see above) and everything after it stays
- *  local. Pure `Step[]` reasoning — the correct layer for a plan-time boundary (`src/compiler/CLAUDE.md`). */
+ *  local. Pure `Step[]` reasoning — the correct layer for a plan-time boundary (`src/compiler/AGENTS.md`). */
 export function pushableTailPrefix(steps: readonly IRStep[], barrier: number, params: ParamEnv): PushablePrefix {
   const from = barrier + 1;
   // Labels bound before the barrier — a prefix step reading one of these backtracks ACROSS the boundary

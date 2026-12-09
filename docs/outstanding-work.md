@@ -1982,7 +1982,7 @@ Code-health work. These items change no answer unless they say so.
 #### Prose fixes from round 12 (`round12-prose`)
 - **Area:** docs
 - **Reach:** rare
-- **Problem:** In the `src/storage.ts` SCHEMA comment, the clause "AND matches TinkerPop's single-case reference graphs" refers to the wrong subject. `src/services/CLAUDE.md` has one over-long joined line at the new paragraph.
+- **Problem:** In the `src/storage.ts` SCHEMA comment, the clause "AND matches TinkerPop's single-case reference graphs" refers to the wrong subject. `src/services/AGENTS.md` has one over-long joined line at the new paragraph.
 - **Fix:** Fix both.
 
 #### One adjacency-seek plan-assertion helper (`adjacency-seek-assert`)

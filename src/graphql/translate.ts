@@ -34,7 +34,7 @@ import { Bindings } from './bindings.ts';
 // offer and is refused rather than answered narrower.
 //
 // Anything outside scope RAISES a clear `GraphQLTranslationError` — never emits a half-Gremlin string,
-// the fail-closed rule (root CLAUDE.md: never silently answer a different question).
+// the fail-closed rule (root AGENTS.md: never silently answer a different question).
 
 export class GraphQLTranslationError extends Error {
   constructor(message: string) { super(message); this.name = 'GraphQLTranslationError'; }

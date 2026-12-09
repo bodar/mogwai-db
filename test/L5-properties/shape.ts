@@ -11,7 +11,7 @@
 // Deriving it from the compiler's own Maps would keep it permanently in sync, and would also make
 // it useless: validity would be *defined* as "what the compiler already supports", so a generated
 // traversal could never be a valid-but-unsupported one — and those are exactly the findings worth
-// having (test/CLAUDE.md's "ceiling"). This table is therefore an INDEPENDENT statement of
+// having (test/AGENTS.md's "ceiling"). This table is therefore an INDEPENDENT statement of
 // Gremlin's typing, and `table.test.ts` cross-checks it against the dispatch maps so it cannot
 // silently rot: a step in a shape's Map that the table doesn't know is a table gap to fill, and a
 // transition the compiler declines is a deferral to record, not a generator bug.
@@ -165,7 +165,7 @@ const VERTEX: Transition[] = [
   // path-sensitive filters need a vertex walk to be meaningful
   { name: 'simplePath', to: 'vertex', render: () => 'simplePath()' },
   { name: 'cyclicPath', to: 'vertex', render: () => 'cyclicPath()' },
-  // repeat() has NO artificial depth cap (CLAUDE.md) — a cyclic body without simplePath() is
+  // repeat() has NO artificial depth cap (AGENTS.md) — a cyclic body without simplePath() is
   // infinite per the spec, so every generated loop is bounded by times().
   { name: 'repeat', to: 'vertex', bodies: ['vertex'], bodyEnds: 'vertex', render: (c) => `repeat(${c.bodies[0]}).times(${c.pick([1, 2])})` },
 ];

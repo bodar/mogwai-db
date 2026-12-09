@@ -115,7 +115,7 @@ export const isExcludedScenario = (name: string): boolean => EXCLUDED_SCENARIOS.
  *
  * Sourced DIRECTLY from `feature-steps.js` (parsed, not copied) so it cannot drift from upstream: a pin
  * bump that adds or drops an IgnoreError is reflected on the next run. Our own cucumber runner does not
- * replay gremlin-js's scenario-map path (it reads the docstring — `test/CLAUDE.md`), so the map's own
+ * replay gremlin-js's scenario-map path (it reads the docstring — `test/AGENTS.md`), so the map's own
  * `'skipped'` return never fires; excluding by name is the equivalent, and it is deterministic.
  */
 export const IGNORED_SCENARIOS: ReadonlySet<string> = (() => {

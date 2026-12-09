@@ -176,7 +176,7 @@ const mayRaise = (s: Step): boolean => SCALAR_TRANSFORMS.has(s.name) || s.name =
  *  vocabulary `dropEffectFreeSideEffect` asks too (a graph write, a keyed collector, a raise) — mutate the
  *  sack (`sack(op)`; a bare `sack()` only reads it), or bind an `as()` label? Each makes a filter step
  *  unsafe to REMOVE even when its body always produces a traverser: the effect would be skipped, and — although a filter consumer confines its body's binds today
- *  (see the child-seam guardrail in steps/CLAUDE.md) — declining on `as()` keeps this Pass from
+ *  (see the child-seam guardrail in steps/AGENTS.md) — declining on `as()` keeps this Pass from
  *  depending on that asymmetry holding. Fail closed: an unrecognisable arg counts as impure. */
 function isImpure(steps: readonly Step[], params: ParamEnv): boolean {
   // EVERY child position (`ir/walk.ts`), an unreadable body impure: a folded `by()` body

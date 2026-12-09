@@ -8,7 +8,7 @@
  * `bun:sqlite` accepts 65,535, so the whole suite is green on a statement that hard-fails on the one
  * runtime we ship to — which is how TWO shipped paths came to breach it
  * (docs/archive/2026-07-31-bulk-transfer-and-io-substrate-plan.md §1c/§1d). This is the gate that stops
- * the idiom coming back, and the root CLAUDE.md states it as a rule: *never write `ids.map(() => '?')`*.
+ * the idiom coming back, and the root AGENTS.md states it as a rule: *never write `ids.map(() => '?')`*.
  *
  * THE SANCTIONED FORM IS ONE JSON BIND. A row set whose size is a function of DATA crosses the seam as
  * a single value exploded by `json_each` — `… IN (SELECT value FROM json_each(?))` for a read, a

@@ -23,7 +23,7 @@
 //     (`Collections.sort` is).
 //  3. RESUME — the WHOLE chain is lowered again with the step marked `ranks`; `orderRows` now computes the
 //     same key text, JOINS it to the ranking carried in ONE `json_each` bind (a data-sized set crosses as
-//     one value — root `CLAUDE.md`; `rankJoin`), and re-mints the emission order on `(rank, arrival)`.
+//     one value — root `AGENTS.md`; `rankJoin`), and re-mints the emission order on `(rank, arrival)`.
 //     Every carried channel — an alias, the path, a sack — rides through untouched, because the traverser
 //     never left SQL.
 //

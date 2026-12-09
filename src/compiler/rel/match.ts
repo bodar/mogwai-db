@@ -51,7 +51,7 @@ import { pastBudget } from '../../sql/kernel/budget.ts';
  * `Filter` against `aliasIdAt`; the bindings map = the same `selectKeys` a terminal `select(labels)`
  * builds. `src/rel` already carries `join` (incl. `semi`/`anti`), `union` and the correlated `exists`
  * Expr for the filter/connective legs a later phase reaches. If this file grows a new `Rel` node kind,
- * that is the signal to stop and reuse those (`src/compiler/CLAUDE.md`).
+ * that is the signal to stop and reuse those (`src/compiler/AGENTS.md`).
  */
 
 /** One pattern, classified by how it rejoins the binding table. `start`/`end` are alias labels; `body`

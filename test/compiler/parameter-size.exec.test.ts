@@ -1,4 +1,4 @@
-// A PARAMETER'S SIZE IS DATA — so it must never decide whether a traversal runs (root CLAUDE.md, "NEVER
+// A PARAMETER'S SIZE IS DATA — so it must never decide whether a traversal runs (root AGENTS.md, "NEVER
 // DECLINE ON DATA SIZE"; "A BIND SERVES A USER PARAMETER").
 //
 // A client that sends a value as a parameter has told us it is variable. Two walls used to make its SIZE

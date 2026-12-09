@@ -413,7 +413,7 @@ export const DIRECTORY_SERVICE_NAME = '--list';
  *  `desugarGraphAlgos`). Live here (the dependency-free leaf) for the same reason IO_SERVICE_NAME
  *  does: the desugaring Pass is compiler core, and must reach the name without importing a service
  *  module. `wcc` (weakly-connected components) is `connectedComponent`'s canonical algorithm name —
- *  the STEP keeps TinkerPop's word, the SERVICE takes the algorithm's (root CLAUDE.md, Naming).
+ *  the STEP keeps TinkerPop's word, the SERVICE takes the algorithm's (root AGENTS.md, Naming).
  *  All four are `internal: true` services: they back native TinkerPop steps rather than extending the
  *  reference provider surface, so they are served by both registries yet absent from `--list`, exactly
  *  as `io` is. See `docs/archive/2026-07-24-graph-algorithms-plan.md`. */
