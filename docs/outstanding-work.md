@@ -204,7 +204,7 @@ Queries that run and return a wrong result today. Fix these first.
 - **Area:** predicates
 - **Reach:** rare
 - **Problem:** `has('k', within(xs))` with `xs=['9007199254740993']` also matches a BigInteger stored as decimal text. With `xs=['1']` it also matches a Char `'1'`. The inline literal set is correct.
-- **Fix:** Re-land branch `wf/tag-excludes-guard-3-0` (a448915b). There, `textSpacedSet` takes the composed guard.
+- **Fix:** Land the tag-guard algebra (tag-excludes-guard). In it, `textSpacedSet` takes the composed guard.
 - **Depends on:** tag-excludes-guard
 - **Where:** `src/compiler/rel/predicate.ts`
 
@@ -542,11 +542,11 @@ Queries that answer correctly but grow faster than linear with data or query siz
 
 ### Performance: filters and predicates
 
-#### Re-land the tag-guard algebra (`tag-excludes-guard`)
+#### Land the tag-guard algebra (`tag-excludes-guard`)
 - **Area:** predicates
 - **Reach:** plausible
-- **Problem:** A String set that mixes a number-spelled member with another member (`within('CA','10')`) keeps the per-member disjunction. It gets a key-only seek, which is graph-sized (0.086 → 0.855 ms, N=1k → 8k). The fix is built but not landed: branch `wf/tag-excludes-guard-3-0`, a448915b, worktree `.claude/worktrees/wf_e5181ab5-5da-143`. Its CI was green and the cherry-pick onto trunk applied cleanly.
-- **Fix:** Re-land the branch. It adds one tag-guard algebra (`tagExcludes`/`tagOnly`, a `TagGuard` value, `sameSpaceEquality` returning `(raw, guard)`, `composedSetGuard`). It deletes `hoistedStringSet` and both `JSON.stringify` recognizers. It gives `within('CA','10')` the multi-seek (pinned in `test/plan-stability.test.ts`) and fixes string-set-param-guard. After re-land, remove the stale names `hoistedStringSet`/`stringOnly`/`textSpaced` from this doc and from the Next-round `tagExcludes` line.
+- **Problem:** A String set that mixes a number-spelled member with another member (`within('CA','10')`) keeps the per-member disjunction. It gets a key-only seek, which is graph-sized (0.086 → 0.855 ms, N=1k → 8k). A first build of the fix (commit a448915b) had green CI, but it did not land. Its branch was deleted on 2026-12-22. Trunk has changed `sameSpaceEquality` since then, so build the fix again on trunk.
+- **Fix:** Add one tag-guard algebra (`tagExcludes`/`tagOnly`, a `TagGuard` value, `sameSpaceEquality` returning `(raw, guard)`, `composedSetGuard`). It deletes `hoistedStringSet` and both `JSON.stringify` recognizers. It gives `within('CA','10')` the multi-seek (pinned in `test/plan-stability.test.ts`) and fixes string-set-param-guard. After it lands, remove the stale names `hoistedStringSet`/`stringOnly`/`textSpaced` from this doc and from the Next-round `tagExcludes` line.
 - **Where:** `src/compiler/rel/predicate.ts`
 
 ### Performance: sources and movement
@@ -873,8 +873,8 @@ Sensible queries that fail with `UnsupportedTraversal` today. Each one is a feat
 #### An unbounded emit() condition with no correlated form declines (`emit-any-head`)
 - **Area:** `repeat()` conditions
 - **Reach:** plausible
-- **Problem:** `g.V().repeat(__.out()).emit(__.order().by('name').limit(1).has('name','marko')).count()` declines with the generic "no lowering covers …", though the REPEAT deferral (`test/L9-connector/deferred-hosts.ts`) says an emit condition takes any head. Built and parked on branch `wf/rc-emit-any-head-1-0` (fbe1855a): `perState` becomes the emit condition's fallback when the correlated form is null (`semiJoinPassing`, `src/rel/decorrelate.ts`), and a drawing or side-effecting emit condition declines by name (`impure-emit-condition`). Correct on every witness, but not landable before `walk-state-collapse`.
-- **Fix:** Land the branch after `walk-state-collapse`. Drop its `l3-walk-multiset-blowup` ledger entry: it bought green CI at 18 min / 32 GB.
+- **Problem:** `g.V().repeat(__.out()).emit(__.order().by('name').limit(1).has('name','marko')).count()` declines with the generic "no lowering covers …", though the REPEAT deferral (`test/L9-connector/deferred-hosts.ts`) says an emit condition takes any head. A first build (commit fbe1855a, branch deleted on 2026-12-22) did this: `perState` becomes the emit condition's fallback when the correlated form is null (`semiJoinPassing`, `src/rel/decorrelate.ts`), and a drawing or side-effecting emit condition declines by name (`impure-emit-condition`). Correct on every witness, but not landable before `walk-state-collapse`.
+- **Fix:** After `walk-state-collapse`, build that design again on trunk. Do not add an `l3-walk-multiset-blowup` ledger entry: the first build got green CI with one, at 18 min / 32 GB.
 - **Depends on:** walk-state-collapse
 - **Where:** `repeatWalk` (`src/compiler/rel/walk.ts`); `semiJoinPerDistinct` (`src/rel/decorrelate.ts`)
 
@@ -2361,9 +2361,9 @@ Each item is measured from N≈1k to N≈8k (linear is about 8×), or it exceeds
 #### One `tagExcludes(tag, vtypes)` guard (`tag-excludes`)
 - **Area:** binary-carrier guard (§1b)
 - **Reach:** common
-- **Problem:** The guard is built on branch `wf/tag-excludes-guard-3-0`, but it is not on trunk.
-- **Fix:** Land it with the §1b binary-carrier-guard follow-up on that branch. Do not land it separately.
-- **Where:** branch `wf/tag-excludes-guard-3-0`
+- **Problem:** The guard is not on trunk. A first build (commit a448915b) did not land, and its branch was deleted on 2026-12-22.
+- **Fix:** Land it as part of tag-excludes-guard, with the §1b binary-carrier-guard follow-up. Do not land it separately.
+- **Where:** `src/compiler/rel/predicate.ts`
 
 #### `declaredBeforeUse` on every effect program (`declared-before-use`)
 - **Area:** effect programs
